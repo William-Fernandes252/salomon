@@ -1,0 +1,113 @@
+[project]
+name = "salomon"
+version = "0.1.0"
+description = "Open-core multi-asset investment research and underwriting workbench"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.15"
+dependencies = [
+    "salomon-api",
+    "salomon-core",
+    "salomon-engine-py",
+    "salomon-parsing",
+    "salomon-worker",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2,<3",
+    "pip-audit>=2.9,<3",
+    "pytest>=8.4,<10",
+    "pytest-asyncio>=1.0,<2",
+    "ruff>=0.14,<1",
+    "ty>=1.0,<2",
+]
+
+[tool.uv]
+package = false
+# Supply-chain cooldown: ignore newly published PyPI releases for 7 days unless explicitly overridden
+# via `uv lock --upgrade-package=<pkg> --exclude-newer-package=<pkg>="0 days"` for urgent CVE fixes.
+exclude-newer = "7 days"
+constraint-dependencies = [
+    # fastapi 0.165.x invokes opentelemetry._logs.get_logger with positional args removed in 1.46.0.
+    "opentelemetry-api<1.46",
+]
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/worker",
+    "crates/salomon-engine-py",
+    "packages/core",
+    "packages/parsing",
+]
+
+[tool.uv.sources]
+salomon-api = { workspace = true }
+salomon-core = { workspace = true }
+salomon-engine-py = { workspace = true }
+salomon-parsing = { workspace = true }
+salomon-worker = { workspace = true }
+
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+src = [
+    "apps/api/src",
+    "apps/worker/src",
+    "packages/core/src",
+    "packages/parsing/src",
+    "crates/salomon-engine-py/python",
+]
+
+[tool.ruff.lint]
+select = [
+    "B",    # flake8-bugbear
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "RUF",  # Ruff-specific rules
+    "S",    # flake8-bandit security checks
+    "TID",  # flake8-tidy-imports (enforces MIT/ee boundary)
+    "UP",   # pyupgrade
+]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"ee".msg = "MIT packages must not statically import proprietary 'ee' modules; register adapters dynamically via packages/core ports."
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+"ee/**" = ["TID251"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ty.environment]
+python-version = "3.15"
+
+[tool.ty.src]
+include = [
+    "apps/api/src",
+    "apps/api/tests",
+    "apps/worker/src",
+    "apps/worker/tests",
+    "packages/core/src",
+    "packages/core/tests",
+    "packages/parsing/src",
+    "packages/parsing/tests",
+    "crates/salomon-engine-py/python",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = [
+    "apps/api/tests",
+    "apps/worker/tests",
+    "packages/core/tests",
+    "packages/parsing/tests",
+]

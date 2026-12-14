@@ -1,0 +1,22 @@
+{
+  "name": "salomon-workspace",
+  "private": true,
+  "packageManager": "pnpm@11.13.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @salomon/web dev",
+    "build": "pnpm --filter @salomon/web build",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "format:check": "biome format .",
+    "typecheck": "pnpm --filter @salomon/web typecheck",
+    "test": "pnpm --filter @salomon/web test",
+    "api:types": "pnpm --filter @salomon/web api:types"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0"
+  }
+}

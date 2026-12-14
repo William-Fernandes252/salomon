@@ -1,0 +1,41 @@
+"""Registry enabling runtime selection and swapping of DocumentParser adapters (SOLID OCP/DIP)."""
+
+from collections.abc import Callable
+
+from salomon_core.ports import DocumentParser
+from salomon_parsing.docling_adapter import DoclingDocumentParser
+
+ParserFactory = Callable[[], DocumentParser]
+
+
+class DocumentParserRegistry:
+    """Maps configuration keys (e.g., 'docling') to DocumentParser factories."""
+
+    def __init__(self) -> None:
+        self._factories: dict[str, ParserFactory] = {}
+
+    def register(self, name: str, factory: ParserFactory) -> None:
+        normalized = name.strip().lower()
+        if not normalized:
+            msg = "Parser name must be non-empty."
+            raise ValueError(msg)
+        self._factories[normalized] = factory
+
+    def resolve(self, name: str) -> DocumentParser:
+        normalized = name.strip().lower()
+        factory = self._factories.get(normalized)
+        if factory is None:
+            available = ", ".join(sorted(self._factories)) or "<none>"
+            msg = f"Unknown document parser '{name}'. Registered parsers: {available}"
+            raise KeyError(msg)
+        return factory()
+
+    def available_parsers(self) -> tuple[str, ...]:
+        return tuple(sorted(self._factories))
+
+
+def create_default_registry() -> DocumentParserRegistry:
+    """Creates a registry pre-populated with MIT-compatible built-in parser adapters."""
+    registry = DocumentParserRegistry()
+    registry.register("docling", DoclingDocumentParser)
+    return registry

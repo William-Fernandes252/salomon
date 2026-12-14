@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "salomon-worker"
+version = "0.1.0"
+description = "Unified ETL, Parquet publisher, and Anthropic Batches worker for Salomon"
+requires-python = ">=3.15"
+dependencies = [
+    "salomon-core",
+    "salomon-parsing",
+]
+
+[project.scripts]
+salomon-worker = "salomon_worker.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/salomon_worker"]

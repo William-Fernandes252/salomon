@@ -1,0 +1,10 @@
+packages:
+  - "apps/web"
+
+# pnpm 11 supply-chain security controls (aligned with 7-day uv & Dependabot cooldown)
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: false
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+allowBuilds:
+  esbuild: true

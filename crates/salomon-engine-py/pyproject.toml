@@ -1,0 +1,25 @@
+[build-system]
+requires = ["maturin>=1.10,<2"]
+build-backend = "maturin"
+
+[project]
+name = "salomon-engine-py"
+version = "0.1.0"
+description = "In-process PyO3 bindings to the Rust deterministic financial engine"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.maturin]
+python-source = "python"
+module-name = "salomon_engine_py._core"
+bindings = "pyo3"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "src/**/*.rs" },
+    { file = "../salomon-engine/Cargo.toml" },
+    { file = "../salomon-engine/src/**/*.rs" },
+]

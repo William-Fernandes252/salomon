@@ -1,0 +1,16 @@
+from decimal import Decimal
+
+class PyNetYieldResult:
+    @property
+    def gross_yield_pct(self) -> Decimal: ...
+    @property
+    def net_yield_pct(self) -> Decimal: ...
+    @property
+    def calculation_hash(self) -> str: ...
+
+def engine_version() -> str: ...
+def compute_net_yield_pct(
+    principal: Decimal,
+    annual_gross_income: Decimal,
+    tax_pct: Decimal,
+) -> PyNetYieldResult: ...

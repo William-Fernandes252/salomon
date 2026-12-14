@@ -1,0 +1,37 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.so
+*.pyd
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / Web
+node_modules/
+apps/web/dist/
+coverage/
+
+# Local data artifacts
+*.duckdb
+*.duckdb.wal
+
+# OS / Editor
+.DS_Store
