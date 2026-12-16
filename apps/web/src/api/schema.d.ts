@@ -21,6 +21,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{document_sha256}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Private Document Content */
+        get: operations["get_private_document_content_api_v1_documents__document_sha256__content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fii/audits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Fii Audits */
+        get: operations["list_fii_audits_api_v1_fii_audits_get"];
+        put?: never;
+        /** Create Fii Audit */
+        post: operations["create_fii_audit_api_v1_fii_audits_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fii/audits/{audit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Fii Audit */
+        get: operations["get_fii_audit_api_v1_fii_audits__audit_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fii/audits/{audit_id}/recalculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recalculate Fii Audit */
+        post: operations["recalculate_fii_audit_api_v1_fii_audits__audit_id__recalculate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -42,6 +111,254 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Body_create_fii_audit_api_v1_fii_audits_post */
+        Body_create_fii_audit_api_v1_fii_audits_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /**
+             * Force Reextract
+             * @default false
+             */
+            force_reextract: boolean;
+            /** Parser */
+            parser?: ("docling" | "pdfplumber") | null;
+            /** Reference Share Price Brl */
+            reference_share_price_brl?: number | string | null;
+        };
+        /**
+         * CitationAnchor
+         * @description Verbatim passage linked to a page and normalized coordinate region in a source.
+         */
+        CitationAnchor: {
+            /** Bbox Coords */
+            bbox_coords: [
+                number,
+                number,
+                number,
+                number
+            ];
+            /**
+             * Bbox Precision
+             * @default exact_block
+             * @enum {string}
+             */
+            bbox_precision: "exact_block" | "page_fallback";
+            /** Cited Text */
+            cited_text: string;
+            /** Document Sha256 */
+            document_sha256: string;
+            /** File Name */
+            file_name: string;
+            /** Page Number */
+            page_number: number;
+            /**
+             * Visibility
+             * @enum {string}
+             */
+            visibility: "public" | "workspace_private";
+        };
+        /**
+         * FIIExtractedReport
+         * @description Grounded extraction from a Brazilian FII Relatório Gerencial PDF.
+         */
+        FIIExtractedReport: {
+            closing_share_price_brl: components["schemas"]["GroundedMetric"];
+            financial_vacancy_pct: components["schemas"]["GroundedMetric"];
+            /** Fund Name */
+            fund_name: string;
+            headline_distribution_per_share_brl: components["schemas"]["GroundedMetric"];
+            headline_distribution_total_brl: components["schemas"]["GroundedMetric"];
+            /** Line Item Notes */
+            line_item_notes?: string[];
+            nav_per_share_brl: components["schemas"]["GroundedMetric"];
+            non_recurring_net_result_brl: components["schemas"]["GroundedMetric"];
+            performance_fee_brl: components["schemas"]["GroundedMetric"];
+            physical_vacancy_pct: components["schemas"]["GroundedMetric"];
+            recurring_expenses_brl: components["schemas"]["GroundedMetric"];
+            recurring_revenues_brl: components["schemas"]["GroundedMetric"];
+            /** Reference Month */
+            reference_month: string;
+            reported_annualized_headline_yield_pct: components["schemas"]["GroundedMetric"];
+            reported_annualized_recurring_yield_pct: components["schemas"]["GroundedMetric"];
+            reported_monthly_headline_yield_pct: components["schemas"]["GroundedMetric"];
+            reported_monthly_recurring_yield_pct: components["schemas"]["GroundedMetric"];
+            reported_total_net_result_brl: components["schemas"]["GroundedMetric"];
+            reported_total_net_result_per_share_brl: components["schemas"]["GroundedMetric"];
+            reserve_movement_brl: components["schemas"]["GroundedMetric"];
+            /**
+             * Segment
+             * @enum {string}
+             */
+            segment: "tijolo" | "papel" | "fof" | "hybrid" | "other";
+            shares_outstanding: components["schemas"]["GroundedMetric"];
+            /** Ticker */
+            ticker: string;
+        };
+        /**
+         * FIIMonthlyAuditRecord
+         * @description Full Workspace-scoped FII Monthly Audit persisted and served to the UI.
+         */
+        FIIMonthlyAuditRecord: {
+            /** Audit Id */
+            audit_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Document Sha256 */
+            document_sha256: string;
+            extracted_report: components["schemas"]["FIIExtractedReport"];
+            /** Extraction Cache Hit */
+            extraction_cache_hit: boolean;
+            /** Extraction Id */
+            extraction_id: string;
+            /** File Name */
+            file_name: string;
+            /** Page Count */
+            page_count: number;
+            /** Parser Name */
+            parser_name: string;
+            verification: components["schemas"]["FIIYieldVerification"];
+            /** Workspace Id */
+            workspace_id: string;
+        };
+        /**
+         * FIIMonthlyAuditSummary
+         * @description Compact summary row for listing recent Workspace FII Monthly Audits.
+         */
+        FIIMonthlyAuditSummary: {
+            /** Audit Id */
+            audit_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Distribution Coverage Ratio */
+            distribution_coverage_ratio?: string | null;
+            /** Document Sha256 */
+            document_sha256: string;
+            /** File Name */
+            file_name: string;
+            /** Fund Name */
+            fund_name: string;
+            /** Monthly Headline Yield Pct */
+            monthly_headline_yield_pct?: string | null;
+            /** Monthly Recurring Yield Pct */
+            monthly_recurring_yield_pct?: string | null;
+            /** Reference Month */
+            reference_month: string;
+            /**
+             * Segment
+             * @enum {string}
+             */
+            segment: "tijolo" | "papel" | "fof" | "hybrid" | "other";
+            /** Ticker */
+            ticker: string;
+            /**
+             * Yield Verification Status
+             * @enum {string}
+             */
+            yield_verification_status: "verified_sustainable" | "subsidized_distribution" | "negative_recurring_result" | "reported_yield_discrepancy" | "unverifiable_missing_price" | "dre_mismatch";
+        };
+        /**
+         * FIIYieldVerification
+         * @description Deterministic Rust cash-DRE reconciliation and yield verification output.
+         */
+        FIIYieldVerification: {
+            /**
+             * Annualized Headline Match
+             * @enum {string}
+             */
+            annualized_headline_match: "not_reported" | "compound" | "simple_12x" | "discrepant";
+            /**
+             * Annualized Recurring Match
+             * @enum {string}
+             */
+            annualized_recurring_match: "not_reported" | "compound" | "simple_12x" | "discrepant";
+            /** Calculation Hash */
+            calculation_hash: string;
+            /** Compound Annualized Headline Yield Pct */
+            compound_annualized_headline_yield_pct?: string | null;
+            /** Compound Annualized Recurring Yield Pct */
+            compound_annualized_recurring_yield_pct?: string | null;
+            /** Computed Total Net Result Brl */
+            computed_total_net_result_brl: string;
+            /** Computed Total Net Result Per Share Brl */
+            computed_total_net_result_per_share_brl: string;
+            /** Distribution Coverage Ratio */
+            distribution_coverage_ratio?: string | null;
+            /** Distribution Per Share Delta Brl */
+            distribution_per_share_delta_brl: string;
+            /**
+             * Dre Arithmetic Status
+             * @enum {string}
+             */
+            dre_arithmetic_status: "reconciled" | "mismatch";
+            /** Effective Share Price Brl */
+            effective_share_price_brl?: string | null;
+            /** Implied Distribution Per Share Brl */
+            implied_distribution_per_share_brl: string;
+            /** Monthly Headline Yield Pct */
+            monthly_headline_yield_pct?: string | null;
+            /** Monthly Recurring Yield Pct */
+            monthly_recurring_yield_pct?: string | null;
+            /** Net Result Per Share Delta Brl */
+            net_result_per_share_delta_brl?: string | null;
+            /** Non Recurring Result Per Share Brl */
+            non_recurring_result_per_share_brl: string;
+            /** Non Recurring Yield Spread Pct */
+            non_recurring_yield_spread_pct?: string | null;
+            /** P Vp Ratio */
+            p_vp_ratio?: string | null;
+            /**
+             * Price Source
+             * @enum {string}
+             */
+            price_source: "report_closing_price" | "member_override" | "missing";
+            /** Recurring Result Brl */
+            recurring_result_brl: string;
+            /** Recurring Result Per Share Brl */
+            recurring_result_per_share_brl: string;
+            /** Reserve Movement Per Share Brl */
+            reserve_movement_per_share_brl: string;
+            /** Simple Annualized Headline Yield Pct */
+            simple_annualized_headline_yield_pct?: string | null;
+            /** Simple Annualized Recurring Yield Pct */
+            simple_annualized_recurring_yield_pct?: string | null;
+            /**
+             * Yield Verification Status
+             * @enum {string}
+             */
+            yield_verification_status: "verified_sustainable" | "subsidized_distribution" | "negative_recurring_result" | "reported_yield_discrepancy" | "unverifiable_missing_price" | "dre_mismatch";
+        };
+        /**
+         * GroundedMetric
+         * @description Source-extracted quantitative value with explicit verification status and citations.
+         */
+        GroundedMetric: {
+            /** Citations */
+            citations?: components["schemas"]["CitationAnchor"][];
+            /** Currency */
+            currency?: ("BRL" | "USD") | null;
+            /** Metric Name */
+            metric_name: string;
+            /** Period */
+            period: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "verified" | "not_found" | "ambiguous";
+            /** Unit */
+            unit: string;
+            /** Value */
+            value?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -95,6 +412,14 @@ export interface components {
             /** Net Yield Pct */
             net_yield_pct: string;
         };
+        /**
+         * RecalculateFIIAuditRequest
+         * @description Payload for zero-token Rust recalculation using a new share price.
+         */
+        RecalculateFIIAuditRequest: {
+            /** Reference Share Price Brl */
+            reference_share_price_brl?: number | string | null;
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -137,6 +462,176 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NetYieldResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_private_document_content_api_v1_documents__document_sha256__content_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                document_sha256: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                    "application/pdf": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_fii_audits_api_v1_fii_audits_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FIIMonthlyAuditSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_fii_audit_api_v1_fii_audits_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_create_fii_audit_api_v1_fii_audits_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FIIMonthlyAuditRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_fii_audit_api_v1_fii_audits__audit_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                audit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FIIMonthlyAuditRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recalculate_fii_audit_api_v1_fii_audits__audit_id__recalculate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                audit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecalculateFIIAuditRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FIIMonthlyAuditRecord"];
                 };
             };
             /** @description Validation Error */

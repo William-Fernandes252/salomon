@@ -63,6 +63,8 @@ services:
       - path: .env
         required: false
     environment:
+      SALOMON_STORAGE_BACKEND: postgres
+      SALOMON_DOCUMENT_PARSER: ${SALOMON_DOCUMENT_PARSER:-auto}
       SALOMON_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-salomon}:${POSTGRES_PASSWORD:-salomon}@postgres:5432/${POSTGRES_DB:-salomon}
       SALOMON_VALKEY_URL: redis://valkey:6379/0
       SALOMON_S3_ENDPOINT_URL: http://rustfs:9000
@@ -86,6 +88,8 @@ services:
       - path: .env
         required: false
     environment:
+      SALOMON_STORAGE_BACKEND: postgres
+      SALOMON_DOCUMENT_PARSER: ${SALOMON_DOCUMENT_PARSER:-auto}
       SALOMON_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-salomon}:${POSTGRES_PASSWORD:-salomon}@postgres:5432/${POSTGRES_DB:-salomon}
       SALOMON_VALKEY_URL: redis://valkey:6379/0
       SALOMON_S3_ENDPOINT_URL: http://rustfs:9000

@@ -1,13 +1,21 @@
 """Narrow SOLID infrastructure ports shared across MIT core and optional ee/ adapters."""
 
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from typing import Literal, Protocol
+
+from salomon_core.fii import (
+    ExtractionUsageTelemetry,
+    FIIExtractedReport,
+    FIIMonthlyAuditRecord,
+    FIIMonthlyAuditSummary,
+)
 
 
 @dataclass(frozen=True, slots=True)
 class ParsedBlock:
-    """Single text block extracted from a PDF page with normalized bounding box."""
+    """Single text block extracted from a PDF page with normalized top-left bounding box."""
 
     page_number: int
     text: str
@@ -16,7 +24,7 @@ class ParsedBlock:
 
 @dataclass(frozen=True, slots=True)
 class ParsedTable:
-    """Structured table extracted from a PDF page with normalized bounding box."""
+    """Structured table extracted from a PDF page with normalized top-left bounding box."""
 
     page_number: int
     rows: tuple[tuple[str, ...], ...]
@@ -84,3 +92,94 @@ class CredentialProvider(Protocol):
     async def resolve_inference_access(
         self, workspace_id: str, *, estimated_cost_usd: Decimal
     ) -> WorkspaceQuotaDecision: ...
+
+
+@dataclass(frozen=True, slots=True)
+class FIIExtractionOutcome:
+    """Result returned by a 2-phase grounded FII report extractor."""
+
+    report: FIIExtractedReport
+    usage: ExtractionUsageTelemetry
+
+
+class FIIAuditExtractor(Protocol):
+    """Port for extracting a grounded FIIExtractedReport from a PDF and parsed layout."""
+
+    async def extract_fii_report(
+        self,
+        *,
+        pdf_bytes: bytes,
+        file_name: str,
+        document_sha256: str,
+        parsed_document: ParsedDocument,
+    ) -> FIIExtractionOutcome: ...
+
+
+@dataclass(frozen=True, slots=True)
+class StoredExtraction:
+    """Cached extraction record keyed by (workspace_id, document_sha256)."""
+
+    extraction_id: str
+    workspace_id: str
+    document_sha256: str
+    file_name: str
+    page_count: int
+    parser_name: str
+    report: FIIExtractedReport
+    created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class PrivateDocumentMeta:
+    """Metadata for a Workspace-scoped Private Document stored in object storage."""
+
+    workspace_id: str
+    document_sha256: str
+    file_name: str
+    s3_key: str
+    size_bytes: int
+    page_count: int
+    parser_name: str
+    created_at: datetime
+
+
+class FIIAuditRepository(Protocol):
+    """Port for Workspace-RLS-scoped persistence of FII audits and private documents."""
+
+    async def get_cached_extraction(
+        self, workspace_id: str, document_sha256: str
+    ) -> StoredExtraction | None: ...
+
+    async def save_private_document_and_extraction(
+        self,
+        *,
+        workspace_id: str,
+        document_sha256: str,
+        file_name: str,
+        s3_key: str,
+        size_bytes: int,
+        page_count: int,
+        parser_name: str,
+        report: FIIExtractedReport,
+    ) -> StoredExtraction: ...
+
+    async def record_agent_run_audit(
+        self,
+        *,
+        workspace_id: str,
+        workflow_name: str,
+        usage: ExtractionUsageTelemetry,
+        failure_taxonomy: str | None = None,
+    ) -> None: ...
+
+    async def save_audit(self, record: FIIMonthlyAuditRecord) -> FIIMonthlyAuditRecord: ...
+
+    async def get_audit(self, workspace_id: str, audit_id: str) -> FIIMonthlyAuditRecord | None: ...
+
+    async def list_audits(
+        self, workspace_id: str, *, limit: int = 50
+    ) -> list[FIIMonthlyAuditSummary]: ...
+
+    async def get_private_document(
+        self, workspace_id: str, document_sha256: str
+    ) -> PrivateDocumentMeta | None: ...
