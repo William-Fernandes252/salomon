@@ -29,6 +29,7 @@ ThesisSignal = Literal[
 
 PercentagePoints = Annotated[Decimal, Field(ge=Decimal("0"), le=Decimal("100"))]
 NormalizedCoord = Annotated[float, Field(ge=0.0, le=1.0)]
+BBoxPrecision = Literal["exact_block", "page_fallback"]
 
 
 class Portfolio(BaseModel):
@@ -49,6 +50,7 @@ class CitationAnchor(BaseModel):
     page_number: int = Field(ge=1)
     cited_text: str = Field(min_length=1)
     bbox_coords: tuple[NormalizedCoord, NormalizedCoord, NormalizedCoord, NormalizedCoord]
+    bbox_precision: BBoxPrecision = "exact_block"
 
 
 class GroundedMetric(BaseModel):

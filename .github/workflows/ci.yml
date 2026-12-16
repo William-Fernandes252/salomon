@@ -38,8 +38,22 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
   python:
-    name: Python 3.15 (ruff, ty, pytest, OpenAPI, audit)
+    name: Python 3.15 (ruff, ty, pytest, RLS, OpenAPI, audit)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: salomon
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: salomon
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U salomon -d salomon"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +73,10 @@ jobs:
       - name: Sync locked workspace dependencies (builds PyO3 extension)
         run: uv sync --locked --all-packages
 
-      - name: Run Ruff, ty, and pytest
+      - name: Run Ruff, ty, and pytest (including Postgres RLS tests)
+        env:
+          SALOMON_TEST_DATABASE_URL: postgresql+asyncpg://salomon@localhost:5432/salomon
+          SALOMON_RUN_POSTGRES_TESTS: "1"
         run: just py-check
 
       - name: Verify committed OpenAPI schema is up to date

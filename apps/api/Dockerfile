@@ -34,7 +34,10 @@ WORKDIR /app
 
 COPY --from=builder --chown=salomon:salomon /app/.venv /app/.venv
 COPY --from=builder --chown=salomon:salomon /app/apps/api/src /app/apps/api/src
+COPY --from=builder --chown=salomon:salomon /app/apps/api/alembic.ini /app/apps/api/alembic.ini
+COPY --from=builder --chown=salomon:salomon /app/apps/api/migrations /app/apps/api/migrations
 COPY --from=builder --chown=salomon:salomon /app/packages/core/src /app/packages/core/src
+COPY --from=builder --chown=salomon:salomon /app/packages/parsing/src /app/packages/parsing/src
 
 ENV PATH="/app/.venv/bin:${PATH}"
 USER salomon

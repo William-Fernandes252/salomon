@@ -1,9 +1,19 @@
 """In-process Python interface to Salomon's Rust deterministic financial engine."""
 
-from salomon_engine_py._core import PyNetYieldResult, compute_net_yield_pct, engine_version
+from salomon_engine_py._core import (
+    PyFiiDreVerificationInput,
+    PyFiiYieldVerificationResult,
+    PyNetYieldResult,
+    compute_net_yield_pct,
+    engine_version,
+    verify_fii_recurring_yield,
+)
 
 __all__ = [
+    "PyFiiDreVerificationInput",
+    "PyFiiYieldVerificationResult",
     "PyNetYieldResult",
     "compute_net_yield_pct",
     "engine_version",
+    "verify_fii_recurring_yield",
 ]

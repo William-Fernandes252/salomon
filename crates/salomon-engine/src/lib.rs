@@ -13,6 +13,12 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
+pub mod fii;
+pub use fii::{
+    AnnualizationConventionMatch, DreArithmeticStatus, FiiDreVerificationInput,
+    FiiYieldVerificationResult, YieldVerificationStatus, verify_fii_recurring_yield,
+};
+
 /// Semantic version of the Rust financial engine exposed for health checks and calculation hashes.
 pub const ENGINE_VERSION: &str = env!("CARGO_PKG_VERSION");
 

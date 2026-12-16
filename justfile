@@ -92,6 +92,12 @@ dev-worker:
 dev-web:
     pnpm dev
 
+db-upgrade:
+    cd apps/api && uv run alembic upgrade head
+
+audit-fii pdf *args:
+    uv run python -m salomon_api.cli.audit_fii "{{pdf}}" {{args}}
+
 # --- Dependency Security Audits ---
 
 audit-python:

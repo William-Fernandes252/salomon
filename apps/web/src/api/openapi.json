@@ -1,6 +1,724 @@
 {
   "components": {
     "schemas": {
+      "Body_create_fii_audit_api_v1_fii_audits_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          },
+          "force_reextract": {
+            "default": false,
+            "title": "Force Reextract",
+            "type": "boolean"
+          },
+          "parser": {
+            "anyOf": [
+              {
+                "enum": [
+                  "docling",
+                  "pdfplumber"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parser"
+          },
+          "reference_share_price_brl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Share Price Brl"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_fii_audit_api_v1_fii_audits_post",
+        "type": "object"
+      },
+      "CitationAnchor": {
+        "description": "Verbatim passage linked to a page and normalized coordinate region in a source.",
+        "properties": {
+          "bbox_coords": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Bbox Coords",
+            "type": "array"
+          },
+          "bbox_precision": {
+            "default": "exact_block",
+            "enum": [
+              "exact_block",
+              "page_fallback"
+            ],
+            "title": "Bbox Precision",
+            "type": "string"
+          },
+          "cited_text": {
+            "minLength": 1,
+            "title": "Cited Text",
+            "type": "string"
+          },
+          "document_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Document Sha256",
+            "type": "string"
+          },
+          "file_name": {
+            "minLength": 1,
+            "title": "File Name",
+            "type": "string"
+          },
+          "page_number": {
+            "minimum": 1.0,
+            "title": "Page Number",
+            "type": "integer"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "workspace_private"
+            ],
+            "title": "Visibility",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_sha256",
+          "visibility",
+          "file_name",
+          "page_number",
+          "cited_text",
+          "bbox_coords"
+        ],
+        "title": "CitationAnchor",
+        "type": "object"
+      },
+      "FIIExtractedReport": {
+        "description": "Grounded extraction from a Brazilian FII Relat\u00f3rio Gerencial PDF.",
+        "properties": {
+          "closing_share_price_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "financial_vacancy_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "fund_name": {
+            "minLength": 1,
+            "title": "Fund Name",
+            "type": "string"
+          },
+          "headline_distribution_per_share_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "headline_distribution_total_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "line_item_notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Line Item Notes",
+            "type": "array"
+          },
+          "nav_per_share_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "non_recurring_net_result_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "performance_fee_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "physical_vacancy_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "recurring_expenses_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "recurring_revenues_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reference_month": {
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "title": "Reference Month",
+            "type": "string"
+          },
+          "reported_annualized_headline_yield_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reported_annualized_recurring_yield_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reported_monthly_headline_yield_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reported_monthly_recurring_yield_pct": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reported_total_net_result_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reported_total_net_result_per_share_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "reserve_movement_brl": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "segment": {
+            "enum": [
+              "tijolo",
+              "papel",
+              "fof",
+              "hybrid",
+              "other"
+            ],
+            "title": "Segment",
+            "type": "string"
+          },
+          "shares_outstanding": {
+            "$ref": "#/components/schemas/GroundedMetric"
+          },
+          "ticker": {
+            "pattern": "^[A-Z0-9]{4}11[A-Z]?$",
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker",
+          "fund_name",
+          "segment",
+          "reference_month",
+          "shares_outstanding",
+          "recurring_revenues_brl",
+          "recurring_expenses_brl",
+          "non_recurring_net_result_brl",
+          "performance_fee_brl",
+          "reserve_movement_brl",
+          "reported_total_net_result_brl",
+          "reported_total_net_result_per_share_brl",
+          "headline_distribution_total_brl",
+          "headline_distribution_per_share_brl",
+          "closing_share_price_brl",
+          "nav_per_share_brl",
+          "reported_monthly_headline_yield_pct",
+          "reported_annualized_headline_yield_pct",
+          "reported_monthly_recurring_yield_pct",
+          "reported_annualized_recurring_yield_pct",
+          "physical_vacancy_pct",
+          "financial_vacancy_pct"
+        ],
+        "title": "FIIExtractedReport",
+        "type": "object"
+      },
+      "FIIMonthlyAuditRecord": {
+        "description": "Full Workspace-scoped FII Monthly Audit persisted and served to the UI.",
+        "properties": {
+          "audit_id": {
+            "title": "Audit Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "document_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Document Sha256",
+            "type": "string"
+          },
+          "extracted_report": {
+            "$ref": "#/components/schemas/FIIExtractedReport"
+          },
+          "extraction_cache_hit": {
+            "title": "Extraction Cache Hit",
+            "type": "boolean"
+          },
+          "extraction_id": {
+            "title": "Extraction Id",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "page_count": {
+            "minimum": 1.0,
+            "title": "Page Count",
+            "type": "integer"
+          },
+          "parser_name": {
+            "title": "Parser Name",
+            "type": "string"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/FIIYieldVerification"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "audit_id",
+          "workspace_id",
+          "extraction_id",
+          "document_sha256",
+          "file_name",
+          "page_count",
+          "parser_name",
+          "extraction_cache_hit",
+          "extracted_report",
+          "verification",
+          "created_at"
+        ],
+        "title": "FIIMonthlyAuditRecord",
+        "type": "object"
+      },
+      "FIIMonthlyAuditSummary": {
+        "description": "Compact summary row for listing recent Workspace FII Monthly Audits.",
+        "properties": {
+          "audit_id": {
+            "title": "Audit Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "distribution_coverage_ratio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution Coverage Ratio"
+          },
+          "document_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Document Sha256",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "fund_name": {
+            "title": "Fund Name",
+            "type": "string"
+          },
+          "monthly_headline_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Headline Yield Pct"
+          },
+          "monthly_recurring_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Recurring Yield Pct"
+          },
+          "reference_month": {
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "title": "Reference Month",
+            "type": "string"
+          },
+          "segment": {
+            "enum": [
+              "tijolo",
+              "papel",
+              "fof",
+              "hybrid",
+              "other"
+            ],
+            "title": "Segment",
+            "type": "string"
+          },
+          "ticker": {
+            "pattern": "^[A-Z0-9]{4}11[A-Z]?$",
+            "title": "Ticker",
+            "type": "string"
+          },
+          "yield_verification_status": {
+            "enum": [
+              "verified_sustainable",
+              "subsidized_distribution",
+              "negative_recurring_result",
+              "reported_yield_discrepancy",
+              "unverifiable_missing_price",
+              "dre_mismatch"
+            ],
+            "title": "Yield Verification Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "audit_id",
+          "document_sha256",
+          "file_name",
+          "ticker",
+          "fund_name",
+          "segment",
+          "reference_month",
+          "yield_verification_status",
+          "created_at"
+        ],
+        "title": "FIIMonthlyAuditSummary",
+        "type": "object"
+      },
+      "FIIYieldVerification": {
+        "description": "Deterministic Rust cash-DRE reconciliation and yield verification output.",
+        "properties": {
+          "annualized_headline_match": {
+            "enum": [
+              "not_reported",
+              "compound",
+              "simple_12x",
+              "discrepant"
+            ],
+            "title": "Annualized Headline Match",
+            "type": "string"
+          },
+          "annualized_recurring_match": {
+            "enum": [
+              "not_reported",
+              "compound",
+              "simple_12x",
+              "discrepant"
+            ],
+            "title": "Annualized Recurring Match",
+            "type": "string"
+          },
+          "calculation_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Calculation Hash",
+            "type": "string"
+          },
+          "compound_annualized_headline_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compound Annualized Headline Yield Pct"
+          },
+          "compound_annualized_recurring_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compound Annualized Recurring Yield Pct"
+          },
+          "computed_total_net_result_brl": {
+            "title": "Computed Total Net Result Brl",
+            "type": "string"
+          },
+          "computed_total_net_result_per_share_brl": {
+            "title": "Computed Total Net Result Per Share Brl",
+            "type": "string"
+          },
+          "distribution_coverage_ratio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution Coverage Ratio"
+          },
+          "distribution_per_share_delta_brl": {
+            "title": "Distribution Per Share Delta Brl",
+            "type": "string"
+          },
+          "dre_arithmetic_status": {
+            "enum": [
+              "reconciled",
+              "mismatch"
+            ],
+            "title": "Dre Arithmetic Status",
+            "type": "string"
+          },
+          "effective_share_price_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Share Price Brl"
+          },
+          "implied_distribution_per_share_brl": {
+            "title": "Implied Distribution Per Share Brl",
+            "type": "string"
+          },
+          "monthly_headline_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Headline Yield Pct"
+          },
+          "monthly_recurring_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Recurring Yield Pct"
+          },
+          "net_result_per_share_delta_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Result Per Share Delta Brl"
+          },
+          "non_recurring_result_per_share_brl": {
+            "title": "Non Recurring Result Per Share Brl",
+            "type": "string"
+          },
+          "non_recurring_yield_spread_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Non Recurring Yield Spread Pct"
+          },
+          "p_vp_ratio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Vp Ratio"
+          },
+          "price_source": {
+            "enum": [
+              "report_closing_price",
+              "member_override",
+              "missing"
+            ],
+            "title": "Price Source",
+            "type": "string"
+          },
+          "recurring_result_brl": {
+            "title": "Recurring Result Brl",
+            "type": "string"
+          },
+          "recurring_result_per_share_brl": {
+            "title": "Recurring Result Per Share Brl",
+            "type": "string"
+          },
+          "reserve_movement_per_share_brl": {
+            "title": "Reserve Movement Per Share Brl",
+            "type": "string"
+          },
+          "simple_annualized_headline_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simple Annualized Headline Yield Pct"
+          },
+          "simple_annualized_recurring_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simple Annualized Recurring Yield Pct"
+          },
+          "yield_verification_status": {
+            "enum": [
+              "verified_sustainable",
+              "subsidized_distribution",
+              "negative_recurring_result",
+              "reported_yield_discrepancy",
+              "unverifiable_missing_price",
+              "dre_mismatch"
+            ],
+            "title": "Yield Verification Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "price_source",
+          "recurring_result_brl",
+          "computed_total_net_result_brl",
+          "recurring_result_per_share_brl",
+          "non_recurring_result_per_share_brl",
+          "reserve_movement_per_share_brl",
+          "computed_total_net_result_per_share_brl",
+          "implied_distribution_per_share_brl",
+          "distribution_per_share_delta_brl",
+          "dre_arithmetic_status",
+          "yield_verification_status",
+          "annualized_recurring_match",
+          "annualized_headline_match",
+          "calculation_hash"
+        ],
+        "title": "FIIYieldVerification",
+        "type": "object"
+      },
+      "GroundedMetric": {
+        "description": "Source-extracted quantitative value with explicit verification status and citations.",
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationAnchor"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "enum": [
+                  "BRL",
+                  "USD"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "metric_name": {
+            "minLength": 1,
+            "title": "Metric Name",
+            "type": "string"
+          },
+          "period": {
+            "minLength": 1,
+            "title": "Period",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "not_found",
+              "ambiguous"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "metric_name",
+          "unit",
+          "period",
+          "status"
+        ],
+        "title": "GroundedMetric",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -125,6 +843,28 @@
         "title": "NetYieldResponse",
         "type": "object"
       },
+      "RecalculateFIIAuditRequest": {
+        "description": "Payload for zero-token Rust recalculation using a new share price.",
+        "properties": {
+          "reference_share_price_brl": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Share Price Brl"
+          }
+        },
+        "title": "RecalculateFIIAuditRequest",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -212,6 +952,299 @@
         "summary": "Calculate Net Yield",
         "tags": [
           "calculations"
+        ]
+      }
+    },
+    "/api/v1/documents/{document_sha256}/content": {
+      "get": {
+        "operationId": "get_private_document_content_api_v1_documents__document_sha256__content_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_sha256",
+            "required": true,
+            "schema": {
+              "title": "Document Sha256",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/pdf": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Private Document Content",
+        "tags": [
+          "fii-audits"
+        ]
+      }
+    },
+    "/api/v1/fii/audits": {
+      "get": {
+        "operationId": "list_fii_audits_api_v1_fii_audits_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FIIMonthlyAuditSummary"
+                  },
+                  "title": "Response List Fii Audits Api V1 Fii Audits Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Fii Audits",
+        "tags": [
+          "fii-audits"
+        ]
+      },
+      "post": {
+        "operationId": "create_fii_audit_api_v1_fii_audits_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_fii_audit_api_v1_fii_audits_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FIIMonthlyAuditRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Fii Audit",
+        "tags": [
+          "fii-audits"
+        ]
+      }
+    },
+    "/api/v1/fii/audits/{audit_id}": {
+      "get": {
+        "operationId": "get_fii_audit_api_v1_fii_audits__audit_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "audit_id",
+            "required": true,
+            "schema": {
+              "title": "Audit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FIIMonthlyAuditRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Fii Audit",
+        "tags": [
+          "fii-audits"
+        ]
+      }
+    },
+    "/api/v1/fii/audits/{audit_id}/recalculate": {
+      "post": {
+        "operationId": "recalculate_fii_audit_api_v1_fii_audits__audit_id__recalculate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "audit_id",
+            "required": true,
+            "schema": {
+              "title": "Audit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecalculateFIIAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FIIMonthlyAuditRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recalculate Fii Audit",
+        "tags": [
+          "fii-audits"
         ]
       }
     },

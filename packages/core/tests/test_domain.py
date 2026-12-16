@@ -67,7 +67,8 @@ def test_investment_thesis_rejects_inverted_fair_value_range() -> None:
 
 
 def test_default_settings_target_self_hosted_mit() -> None:
-    settings = SalomonSettings()
+    settings = SalomonSettings(_env_file=None)
     assert settings.deployment_mode == "self_hosted"
     assert settings.edition == "mit"
-    assert settings.document_parser == "docling"
+    assert settings.storage_backend == "postgres"
+    assert settings.document_parser == "auto"
