@@ -15,3 +15,4 @@ Salomon deploys a self-hosted agent runtime built on the Anthropic `claude-agent
 
 - Salomon owns agent session persistence, turn-budget enforcement, prompt-cache hierarchy, HTTP `429`/`529` backoff, and AWS Bedrock failover routing.
 - Model aliases must remain environment-configured to accommodate Anthropic's 60-day deprecation cycle.
+- Single-shot grounded extraction (ADR-0003: Files API + Citations + `output_config`) is not an agent loop, so it calls the Anthropic Messages/Files APIs directly through the SDK client with bounded exponential-backoff retries on `429`/`529` (`SALOMON_ANTHROPIC_MAX_RETRIES`); model IDs and price estimates come from `SalomonSettings`. Bedrock failover remains owned by the agent runtime and is not yet wired into extraction.

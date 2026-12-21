@@ -17,3 +17,5 @@ Salomon supports both hosted multi-tenant SaaS and single-node self-hosting from
 - Tenant isolation is exercised continuously in local development and Tier 1 CI tests.
 - Object storage isolates prefixes cleanly: `public/` for deduplicated regulatory filings and Parquet datasets, and `workspaces/{workspace_id}/` for Private Documents.
 - Multi-tenancy does *not* make Salomon a commercial investment advisor: all outputs remain user-parameterized research artifacts with neutral thesis signals rather than personalized recommendations.
+- Requests run as the non-superuser `salomon_app` role (`SET LOCAL ROLE`) with `app.current_workspace_id` set per transaction; `salomon_app` can only `SELECT` from `workspaces`. Workspace provisioning (self-hosted bootstrap, SaaS sign-up) is an administrative operation performed over the schema-owner connection, never inside a Member request.
+- `citation_anchors` are readable when `visibility = 'public'` or owned by the active Workspace, but Members may only write `workspace_private` anchors for their own Workspace. Public Filing anchors are written by the ETL worker's schema-owner connection through a dedicated policy.

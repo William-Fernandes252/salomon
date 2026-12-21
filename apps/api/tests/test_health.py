@@ -5,10 +5,11 @@ from decimal import Decimal
 from fastapi.testclient import TestClient
 
 from salomon_api.main import create_app
+from salomon_core.settings import SalomonSettings
 
 
 def test_health_endpoint_reports_rust_engine_version() -> None:
-    client = TestClient(create_app())
+    client = TestClient(create_app(SalomonSettings(storage_backend="memory")))
     response = client.get("/api/v1/health")
 
     assert response.status_code == 200
@@ -20,7 +21,7 @@ def test_health_endpoint_reports_rust_engine_version() -> None:
 
 
 def test_net_yield_endpoint_round_trips_rust_decimal_engine() -> None:
-    client = TestClient(create_app())
+    client = TestClient(create_app(SalomonSettings(storage_backend="memory")))
     response = client.post(
         "/api/v1/calculations/net-yield",
         json={
@@ -38,7 +39,7 @@ def test_net_yield_endpoint_round_trips_rust_decimal_engine() -> None:
 
 
 def test_net_yield_rejects_percentage_above_hundred() -> None:
-    client = TestClient(create_app())
+    client = TestClient(create_app(SalomonSettings(storage_backend="memory")))
     response = client.post(
         "/api/v1/calculations/net-yield",
         json={

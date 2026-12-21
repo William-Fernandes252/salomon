@@ -4,10 +4,11 @@ from io import BytesIO
 from typing import Any
 
 from salomon_core.ports import ParsedBlock, ParsedDocument, ParsedTable
+from salomon_parsing.bbox import clamp_top_left_bbox
 
 
 class DoclingDocumentParser:
-    """Default DocumentParser backed by IBM Docling (install via `salomon-parsing[docling]`)."""
+    """Deep-layout DocumentParser backed by IBM Docling (install via `salomon-parsing[docling]`)."""
 
     @property
     def parser_name(self) -> str:
@@ -69,7 +70,7 @@ class DoclingDocumentParser:
 
 
 def _normalize_bbox(bbox: Any, page: Any) -> tuple[float, float, float, float]:
-    """Converts parser coordinates into normalized [0.0, 1.0] [x0, y0, x1, y1] bounds."""
+    """Converts parser coordinates into top-left normalized [0.0, 1.0] [x0, y0, x1, y1] bounds."""
     if bbox is None:
         return (0.0, 0.0, 1.0, 1.0)
 
@@ -79,11 +80,15 @@ def _normalize_bbox(bbox: Any, page: Any) -> tuple[float, float, float, float]:
 
     left = float(getattr(bbox, "l", 0.0)) / width
     right = float(getattr(bbox, "r", width)) / width
-    top = float(getattr(bbox, "t", 0.0)) / height
-    bottom = float(getattr(bbox, "b", height)) / height
+    raw_top = float(getattr(bbox, "t", 0.0)) / height
+    raw_bottom = float(getattr(bbox, "b", height)) / height
 
-    x0 = min(max(min(left, right), 0.0), 1.0)
-    x1 = min(max(max(left, right), 0.0), 1.0)
-    y0 = min(max(min(top, bottom), 0.0), 1.0)
-    y1 = min(max(max(top, bottom), 0.0), 1.0)
-    return (x0, y0, x1, y1)
+    coord_origin = str(getattr(bbox, "coord_origin", "TOPLEFT")).upper()
+    if coord_origin.endswith("BOTTOMLEFT"):
+        top = 1.0 - raw_top
+        bottom = 1.0 - raw_bottom
+    else:
+        top = raw_top
+        bottom = raw_bottom
+
+    return clamp_top_left_bbox(left, top, right, bottom)
