@@ -15,7 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 # Isolated behind an extra so core API/CI installs stay fast without heavy ML weights.
 docling = [
-    "docling>=2.59,<3",
+    "docling>=2.159.0,<3",
 ]
 
 [tool.hatch.build.targets.wheel]
