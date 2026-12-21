@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "FastAPI orchestration gateway and in-process Rust engine API for Salomon"
 requires-python = ">=3.15"
 dependencies = [
-    "fastapi>=0.115,<1",
+    "fastapi>=0.168.0,<1",
     "salomon-core",
     "salomon-engine-py",
     "uvicorn[standard]>=0.34,<1",
