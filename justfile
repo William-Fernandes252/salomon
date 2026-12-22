@@ -104,8 +104,11 @@ underwrite-real-estate *args:
 
 # --- Dependency Security Audits ---
 
+# Ignore unfixed transitive pillow 13.0.0 CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, PIL.ImageMath
+# INT32_MIN / -1 DoS on 32-bit TIFFs; unreachable in Salomon, fix_versions=[]). Remove once
+# a patched Pillow release clears the 7-day cooldown.
 audit-python:
-    uv run pip-audit --skip-editable
+    uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
 audit-web:
     pnpm audit --audit-level=high
