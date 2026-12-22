@@ -6,6 +6,7 @@ from salomon_engine_py._core import (
     PyNetYieldResult,
     compute_net_yield_pct,
     engine_version,
+    underwrite_br_real_estate_json,
     verify_fii_recurring_yield,
 )
 
@@ -15,5 +16,6 @@ __all__ = [
     "PyNetYieldResult",
     "compute_net_yield_pct",
     "engine_version",
+    "underwrite_br_real_estate_json",
     "verify_fii_recurring_yield",
 ]

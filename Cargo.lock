@@ -406,6 +406,7 @@ dependencies = [
  "pyo3",
  "rust_decimal",
  "salomon-engine",
+ "serde_json",
 ]
 
 [[package]]

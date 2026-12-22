@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "salomon-cvm-bcb-mcp"
+version = "0.1.0"
+description = "Streamable HTTP MCP server (2026-07-28) for BCB macro, Tesouro IPCA+, and FipeZAP benchmarks"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "salomon-core",
+    "salomon-market-data",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.scripts]
+cvm-bcb-mcp = "salomon_cvm_bcb_mcp.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/salomon_cvm_bcb_mcp"]

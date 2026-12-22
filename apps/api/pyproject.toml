@@ -17,10 +17,14 @@ dependencies = [
     "rich>=13.9,<16",
     "salomon-core",
     "salomon-engine-py",
+    "salomon-market-data",
     "salomon-parsing",
     "sqlalchemy[asyncio]>=2.0.36,<3",
     "uvicorn[standard]>=0.34,<1",
 ]
+
+[project.scripts]
+underwrite-real-estate = "salomon_api.cli.underwrite_real_estate:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/salomon_api"]

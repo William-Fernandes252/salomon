@@ -73,6 +73,7 @@ api-types:
 compose-check:
     docker compose config --quiet
     docker compose --profile app config --quiet
+    docker compose --profile mcp config --quiet
     docker compose --profile observability config --quiet
 
 infra-up:
@@ -98,10 +99,16 @@ db-upgrade:
 audit-fii pdf *args:
     uv run python -m salomon_api.cli.audit_fii "{{pdf}}" {{args}}
 
+underwrite-real-estate *args:
+    uv run python -m salomon_api.cli.underwrite_real_estate {{args}}
+
 # --- Dependency Security Audits ---
 
+# Ignore unfixed transitive pillow 13.0.0 CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, PIL.ImageMath
+# INT32_MIN / -1 DoS on 32-bit TIFFs; unreachable in Salomon, fix_versions=[]). Remove once
+# a patched Pillow release clears the 7-day cooldown.
 audit-python:
-    uv run pip-audit --skip-editable
+    uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
 audit-web:
     pnpm audit --audit-level=high

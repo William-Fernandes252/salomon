@@ -5,11 +5,24 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal, Protocol
 
+from salomon_core.benchmarks import (
+    B3DistributionsSnapshot,
+    B3OhlcvSnapshot,
+    B3QuoteSnapshot,
+    FipeZapSnapshot,
+    MacroBenchmarkSnapshot,
+    PropertySegment,
+    TesouroIpcaCurveSnapshot,
+)
 from salomon_core.fii import (
     ExtractionUsageTelemetry,
     FIIExtractedReport,
     FIIMonthlyAuditRecord,
     FIIMonthlyAuditSummary,
+)
+from salomon_core.real_estate import (
+    RealEstateUnderwritingRecord,
+    RealEstateUnderwritingSummary,
 )
 
 
@@ -183,3 +196,41 @@ class FIIAuditRepository(Protocol):
     async def get_private_document(
         self, workspace_id: str, document_sha256: str
     ) -> PrivateDocumentMeta | None: ...
+
+
+class RealEstateUnderwritingRepository(Protocol):
+    """Port for Workspace-RLS-scoped persistence of immutable Real Estate Underwritings."""
+
+    async def save_underwriting(
+        self, record: RealEstateUnderwritingRecord
+    ) -> RealEstateUnderwritingRecord: ...
+
+    async def get_underwriting(
+        self, workspace_id: str, underwriting_id: str
+    ) -> RealEstateUnderwritingRecord | None: ...
+
+    async def list_underwritings(
+        self, workspace_id: str, *, limit: int = 50
+    ) -> list[RealEstateUnderwritingSummary]: ...
+
+    async def delete_underwriting(self, workspace_id: str, underwriting_id: str) -> bool: ...
+
+
+class MarketBenchmarkReader(Protocol):
+    """Read-only port for Parquet/DuckDB market benchmarks with live fallback provenance."""
+
+    async def get_macro_snapshot(self) -> MacroBenchmarkSnapshot: ...
+
+    async def get_tesouro_ipca_curve(self) -> TesouroIpcaCurveSnapshot: ...
+
+    async def list_fipezap_benchmarks(
+        self, *, city: str | None = None, segment: PropertySegment | None = None
+    ) -> FipeZapSnapshot: ...
+
+    async def get_b3_quote(self, ticker: str) -> B3QuoteSnapshot | None: ...
+
+    async def get_b3_ohlcv(self, ticker: str, *, limit: int = 252) -> B3OhlcvSnapshot: ...
+
+    async def get_b3_distributions(
+        self, ticker: str, *, limit: int = 60
+    ) -> B3DistributionsSnapshot: ...

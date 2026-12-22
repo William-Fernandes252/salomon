@@ -14,9 +14,16 @@ use sha2::{Digest, Sha256};
 use thiserror::Error;
 
 pub mod fii;
+pub mod real_estate;
 pub use fii::{
     AnnualizationConventionMatch, DreArithmeticStatus, FiiDreVerificationInput,
     FiiYieldVerificationResult, YieldVerificationStatus, verify_fii_recurring_yield,
+};
+pub use real_estate::{
+    AmortizationComparisonSummary, AmortizationSystem, AnnualCashFlowRow, FiiBenchmarkInput,
+    FiiYieldSource, FipeZapComparisonResult, FipeZapReferenceInput, IrrStatus, LoanIndexer,
+    OpportunityCostLegResult, RealEstateUnderwritingInput, RealEstateUnderwritingResult,
+    RentalTaxMode, SensitivityAxis, SensitivityCell, SensitivityGrid, underwrite_br_real_estate,
 };
 
 /// Semantic version of the Rust financial engine exposed for health checks and calculation hashes.
@@ -36,6 +43,19 @@ pub enum EngineError {
     /// Raised when a `*_pct` percentage-point input falls outside `[0, 100]`.
     #[error("{field} must be within [0, 100] percentage points, got {value}")]
     PercentageOutOfRange { field: &'static str, value: Decimal },
+
+    /// Raised when a signed percentage-point rate falls outside its allowed range `[min, max]`.
+    #[error("{field} must be within [{min}, {max}] percentage points, got {value}")]
+    RateOutOfRange {
+        field: &'static str,
+        min: Decimal,
+        max: Decimal,
+        value: Decimal,
+    },
+
+    /// Raised when an input parameter violates a domain invariant.
+    #[error("invalid {field}: {detail}")]
+    InvalidParameter { field: &'static str, detail: String },
 }
 
 /// Output of a deterministic net yield calculation with a reproducible SHA-256 audit hash.

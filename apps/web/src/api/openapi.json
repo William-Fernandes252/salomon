@@ -1,6 +1,298 @@
 {
   "components": {
     "schemas": {
+      "AmortizationComparisonSummary": {
+        "description": "Side-by-side summary comparing SAC vs. PRICE under identical deal assumptions.",
+        "properties": {
+          "amortization_system": {
+            "enum": [
+              "cash",
+              "sac",
+              "price"
+            ],
+            "title": "Amortization System",
+            "type": "string"
+          },
+          "first_installment_brl": {
+            "title": "First Installment Brl",
+            "type": "string"
+          },
+          "irr_status": {
+            "enum": [
+              "converged",
+              "negative_terminal_equity",
+              "no_real_root"
+            ],
+            "title": "Irr Status",
+            "type": "string"
+          },
+          "last_installment_brl": {
+            "title": "Last Installment Brl",
+            "type": "string"
+          },
+          "nominal_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nominal Net Irr Pct"
+          },
+          "real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Net Irr Pct"
+          },
+          "real_spread_vs_tesouro_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Spread Vs Tesouro Pct"
+          },
+          "real_terminal_net_wealth_brl": {
+            "title": "Real Terminal Net Wealth Brl",
+            "type": "string"
+          },
+          "total_interest_paid_brl": {
+            "title": "Total Interest Paid Brl",
+            "type": "string"
+          },
+          "total_out_of_pocket_brl": {
+            "title": "Total Out Of Pocket Brl",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amortization_system",
+          "first_installment_brl",
+          "last_installment_brl",
+          "total_interest_paid_brl",
+          "total_out_of_pocket_brl",
+          "real_terminal_net_wealth_brl",
+          "irr_status"
+        ],
+        "title": "AmortizationComparisonSummary",
+        "type": "object"
+      },
+      "AnnualCashFlowRow": {
+        "description": "Annual rollup of direct property rent, operating costs, debt service, and equity.",
+        "properties": {
+          "debt_service_amortization_brl": {
+            "title": "Debt Service Amortization Brl",
+            "type": "string"
+          },
+          "debt_service_fees_brl": {
+            "title": "Debt Service Fees Brl",
+            "type": "string"
+          },
+          "debt_service_interest_brl": {
+            "title": "Debt Service Interest Brl",
+            "type": "string"
+          },
+          "ending_loan_balance_brl": {
+            "title": "Ending Loan Balance Brl",
+            "type": "string"
+          },
+          "estimated_property_value_brl": {
+            "title": "Estimated Property Value Brl",
+            "type": "string"
+          },
+          "gross_rent_brl": {
+            "title": "Gross Rent Brl",
+            "type": "string"
+          },
+          "net_cash_flow_brl": {
+            "title": "Net Cash Flow Brl",
+            "type": "string"
+          },
+          "operating_costs_and_tax_brl": {
+            "title": "Operating Costs And Tax Brl",
+            "type": "string"
+          },
+          "out_of_pocket_contribution_brl": {
+            "title": "Out Of Pocket Contribution Brl",
+            "type": "string"
+          },
+          "year": {
+            "minimum": 1.0,
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "gross_rent_brl",
+          "operating_costs_and_tax_brl",
+          "debt_service_interest_brl",
+          "debt_service_amortization_brl",
+          "debt_service_fees_brl",
+          "net_cash_flow_brl",
+          "out_of_pocket_contribution_brl",
+          "ending_loan_balance_brl",
+          "estimated_property_value_brl"
+        ],
+        "title": "AnnualCashFlowRow",
+        "type": "object"
+      },
+      "B3QuoteSnapshot": {
+        "description": "Point-in-time B3 equity or FII quote separating price from cash distributions.",
+        "properties": {
+          "currency": {
+            "const": "BRL",
+            "default": "BRL",
+            "title": "Currency",
+            "type": "string"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BenchmarkProvenance"
+          },
+          "quoted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quoted At"
+          },
+          "regular_market_price_brl": {
+            "title": "Regular Market Price Brl",
+            "type": "string"
+          },
+          "short_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short Name"
+          },
+          "split_adjusted_price_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Adjusted Price Brl"
+          },
+          "ticker": {
+            "minLength": 1,
+            "title": "Ticker",
+            "type": "string"
+          },
+          "trailing_12m_distributions_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trailing 12M Distributions Brl"
+          },
+          "trailing_monthly_headline_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trailing Monthly Headline Yield Pct"
+          },
+          "yield_label": {
+            "const": "unverified_headline_yield",
+            "default": "unverified_headline_yield",
+            "title": "Yield Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker",
+          "regular_market_price_brl",
+          "provenance"
+        ],
+        "title": "B3QuoteSnapshot",
+        "type": "object"
+      },
+      "BenchmarkProvenance": {
+        "description": "Explicit lineage metadata attached to every market benchmark payload.",
+        "properties": {
+          "as_of_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of Date"
+          },
+          "dataset": {
+            "minLength": 1,
+            "title": "Dataset",
+            "type": "string"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "source": {
+            "enum": [
+              "parquet_snapshot",
+              "live_fetch",
+              "manual"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "stale": {
+            "default": false,
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "dataset"
+        ],
+        "title": "BenchmarkProvenance",
+        "type": "object"
+      },
       "Body_create_fii_audit_api_v1_fii_audits_post": {
         "properties": {
           "file": {
@@ -649,6 +941,410 @@
         "title": "FIIYieldVerification",
         "type": "object"
       },
+      "FiiBenchmarkInput-Input": {
+        "description": "Liquid Brazilian FII benchmark input for Opportunity-Cost Comparison.",
+        "properties": {
+          "expected_price_appreciation_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -50.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected Price Appreciation Annual Pct"
+          },
+          "monthly_recurring_yield_pct": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Monthly Recurring Yield Pct"
+          },
+          "source_audit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Audit Id"
+          },
+          "ticker": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Ticker",
+            "type": "string"
+          },
+          "yield_source": {
+            "default": "manual_recurring",
+            "enum": [
+              "verified_audit_recurring",
+              "manual_recurring",
+              "unverified_headline_yield"
+            ],
+            "title": "Yield Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker",
+          "monthly_recurring_yield_pct",
+          "expected_price_appreciation_annual_pct"
+        ],
+        "title": "FiiBenchmarkInput",
+        "type": "object"
+      },
+      "FiiBenchmarkInput-Output": {
+        "description": "Liquid Brazilian FII benchmark input for Opportunity-Cost Comparison.",
+        "properties": {
+          "expected_price_appreciation_annual_pct": {
+            "title": "Expected Price Appreciation Annual Pct",
+            "type": "string"
+          },
+          "monthly_recurring_yield_pct": {
+            "title": "Monthly Recurring Yield Pct",
+            "type": "string"
+          },
+          "source_audit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Audit Id"
+          },
+          "ticker": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Ticker",
+            "type": "string"
+          },
+          "yield_source": {
+            "default": "manual_recurring",
+            "enum": [
+              "verified_audit_recurring",
+              "manual_recurring",
+              "unverified_headline_yield"
+            ],
+            "title": "Yield Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker",
+          "monthly_recurring_yield_pct",
+          "expected_price_appreciation_annual_pct"
+        ],
+        "title": "FiiBenchmarkInput",
+        "type": "object"
+      },
+      "FipeZapCityBenchmark": {
+        "description": "Monthly FipeZAP residential or commercial price/m2 and rental yield benchmark.",
+        "properties": {
+          "avg_rent_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rent Price M2 Brl"
+          },
+          "avg_sale_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Sale Price M2 Brl"
+          },
+          "city": {
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "gross_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross Yield Pct"
+          },
+          "month": {
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "title": "Month",
+            "type": "string"
+          },
+          "segment": {
+            "enum": [
+              "residential",
+              "commercial"
+            ],
+            "title": "Segment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "city",
+          "segment",
+          "month"
+        ],
+        "title": "FipeZapCityBenchmark",
+        "type": "object"
+      },
+      "FipeZapComparisonResult": {
+        "description": "Informational comparison of property per-m2 metrics against FipeZAP averages.",
+        "properties": {
+          "area_sqm": {
+            "title": "Area Sqm",
+            "type": "string"
+          },
+          "fipezap_avg_rent_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fipezap Avg Rent Price M2 Brl"
+          },
+          "fipezap_avg_sale_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fipezap Avg Sale Price M2 Brl"
+          },
+          "fipezap_gross_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fipezap Gross Yield Pct"
+          },
+          "gross_yield_vs_fipezap_pp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross Yield Vs Fipezap Pp"
+          },
+          "property_gross_yield_pct": {
+            "title": "Property Gross Yield Pct",
+            "type": "string"
+          },
+          "property_price_per_sqm_brl": {
+            "title": "Property Price Per Sqm Brl",
+            "type": "string"
+          },
+          "property_rent_per_sqm_brl": {
+            "title": "Property Rent Per Sqm Brl",
+            "type": "string"
+          },
+          "rent_vs_fipezap_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rent Vs Fipezap Pct"
+          },
+          "sale_price_vs_fipezap_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Price Vs Fipezap Pct"
+          }
+        },
+        "required": [
+          "area_sqm",
+          "property_price_per_sqm_brl",
+          "property_rent_per_sqm_brl",
+          "property_gross_yield_pct"
+        ],
+        "title": "FipeZapComparisonResult",
+        "type": "object"
+      },
+      "FipeZapReferenceInput-Input": {
+        "description": "Optional FipeZAP reference averages for informational per-m2 sanity checks.",
+        "properties": {
+          "area_sqm": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Area Sqm"
+          },
+          "avg_rent_price_m2_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rent Price M2 Brl"
+          },
+          "avg_sale_price_m2_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Sale Price M2 Brl"
+          },
+          "gross_yield_pct": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross Yield Pct"
+          }
+        },
+        "required": [
+          "area_sqm"
+        ],
+        "title": "FipeZapReferenceInput",
+        "type": "object"
+      },
+      "FipeZapReferenceInput-Output": {
+        "description": "Optional FipeZAP reference averages for informational per-m2 sanity checks.",
+        "properties": {
+          "area_sqm": {
+            "title": "Area Sqm",
+            "type": "string"
+          },
+          "avg_rent_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rent Price M2 Brl"
+          },
+          "avg_sale_price_m2_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Sale Price M2 Brl"
+          },
+          "gross_yield_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross Yield Pct"
+          }
+        },
+        "required": [
+          "area_sqm"
+        ],
+        "title": "FipeZapReferenceInput",
+        "type": "object"
+      },
+      "FipeZapSnapshot": {
+        "description": "Collection of FipeZAP city/segment benchmarks with provenance.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FipeZapCityBenchmark"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BenchmarkProvenance"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "title": "FipeZapSnapshot",
+        "type": "object"
+      },
       "GroundedMetric": {
         "description": "Source-extracted quantitative value with explicit verification status and citations.",
         "properties": {
@@ -770,6 +1466,74 @@
         "title": "HealthResponse",
         "type": "object"
       },
+      "MacroBenchmarkSnapshot": {
+        "description": "Latest Brazilian macro rates used for underwriting defaults and real deflation.",
+        "properties": {
+          "cdi_annual_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cdi Annual Pct"
+          },
+          "focus_ipca_median_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Ipca Median Pct"
+          },
+          "ipca_12m_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipca 12M Pct"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BenchmarkProvenance"
+          },
+          "selic_target_annual_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selic Target Annual Pct"
+          },
+          "tr_annual_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tr Annual Pct"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "title": "MacroBenchmarkSnapshot",
+        "type": "object"
+      },
       "NetYieldRequest": {
         "description": "Inputs for deterministic after-tax yield calculation in Rust.",
         "properties": {
@@ -843,6 +1607,1205 @@
         "title": "NetYieldResponse",
         "type": "object"
       },
+      "OpportunityCostLegResult": {
+        "description": "Standardized Opportunity-Cost Comparison result for one asset leg.",
+        "properties": {
+          "asset_class": {
+            "title": "Asset Class",
+            "type": "string"
+          },
+          "gross_terminal_wealth_brl": {
+            "title": "Gross Terminal Wealth Brl",
+            "type": "string"
+          },
+          "initial_equity_outlay_brl": {
+            "title": "Initial Equity Outlay Brl",
+            "type": "string"
+          },
+          "irr_status": {
+            "enum": [
+              "converged",
+              "negative_terminal_equity",
+              "no_real_root"
+            ],
+            "title": "Irr Status",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "leg_id": {
+            "title": "Leg Id",
+            "type": "string"
+          },
+          "liquidation_tax_brl": {
+            "title": "Liquidation Tax Brl",
+            "type": "string"
+          },
+          "nominal_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nominal Net Irr Pct"
+          },
+          "nominal_terminal_net_wealth_brl": {
+            "title": "Nominal Terminal Net Wealth Brl",
+            "type": "string"
+          },
+          "peak_cumulative_outlay_brl": {
+            "title": "Peak Cumulative Outlay Brl",
+            "type": "string"
+          },
+          "real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Net Irr Pct"
+          },
+          "real_spread_vs_tesouro_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Spread Vs Tesouro Pct"
+          },
+          "real_terminal_net_wealth_brl": {
+            "title": "Real Terminal Net Wealth Brl",
+            "type": "string"
+          },
+          "source_audit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Audit Id"
+          },
+          "standalone_nominal_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standalone Nominal Net Irr Pct"
+          },
+          "standalone_real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standalone Real Net Irr Pct"
+          },
+          "total_out_of_pocket_brl": {
+            "title": "Total Out Of Pocket Brl",
+            "type": "string"
+          },
+          "yield_source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "verified_audit_recurring",
+                  "manual_recurring",
+                  "unverified_headline_yield"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yield Source"
+          }
+        },
+        "required": [
+          "leg_id",
+          "label",
+          "asset_class",
+          "initial_equity_outlay_brl",
+          "total_out_of_pocket_brl",
+          "peak_cumulative_outlay_brl",
+          "gross_terminal_wealth_brl",
+          "liquidation_tax_brl",
+          "nominal_terminal_net_wealth_brl",
+          "real_terminal_net_wealth_brl",
+          "irr_status"
+        ],
+        "title": "OpportunityCostLegResult",
+        "type": "object"
+      },
+      "RealEstateUnderwritingInput-Input": {
+        "description": "Validated inputs passed losslessly to the Rust real estate underwriting engine.",
+        "properties": {
+          "amortization_system": {
+            "default": "sac",
+            "enum": [
+              "cash",
+              "sac",
+              "price"
+            ],
+            "title": "Amortization System",
+            "type": "string"
+          },
+          "apply_residential_rollover_exemption": {
+            "default": false,
+            "title": "Apply Residential Rollover Exemption",
+            "type": "boolean"
+          },
+          "down_payment_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 10.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "20",
+            "title": "Down Payment Pct"
+          },
+          "expected_appreciation_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -50.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "4.5",
+            "title": "Expected Appreciation Annual Pct"
+          },
+          "expected_ipca_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -20.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "4.5",
+            "title": "Expected Ipca Annual Pct"
+          },
+          "fii_benchmarks": {
+            "items": {
+              "$ref": "#/components/schemas/FiiBenchmarkInput-Input"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Fii Benchmarks",
+            "type": "array"
+          },
+          "fipezap_reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FipeZapReferenceInput-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "holding_period_years": {
+            "default": 10,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Holding Period Years",
+            "type": "integer"
+          },
+          "initial_capex_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Initial Capex Brl"
+          },
+          "interest_rate_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "10.5",
+            "title": "Interest Rate Annual Pct"
+          },
+          "itbi_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "3",
+            "title": "Itbi Pct"
+          },
+          "landlord_pays_iptu_condo_year_round": {
+            "default": false,
+            "title": "Landlord Pays Iptu Condo Year Round",
+            "type": "boolean"
+          },
+          "loan_indexer": {
+            "default": "tr",
+            "enum": [
+              "tr",
+              "ipca",
+              "fixed"
+            ],
+            "title": "Loan Indexer",
+            "type": "string"
+          },
+          "loan_term_months": {
+            "default": 360,
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Loan Term Months",
+            "type": "integer"
+          },
+          "maintenance_reserve_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "5",
+            "title": "Maintenance Reserve Pct"
+          },
+          "marginal_rental_tax_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "27.5",
+            "title": "Marginal Rental Tax Pct"
+          },
+          "monthly_condo_fee_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Monthly Condo Fee Brl"
+          },
+          "monthly_gross_rent_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Monthly Gross Rent Brl"
+          },
+          "monthly_loan_insurance_and_admin_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Monthly Loan Insurance And Admin Brl"
+          },
+          "notary_registry_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "1.5",
+            "title": "Notary Registry Pct"
+          },
+          "property_management_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Property Management Pct"
+          },
+          "property_tax_annual_brl": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Property Tax Annual Brl"
+          },
+          "purchase_price_brl": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Purchase Price Brl"
+          },
+          "rent_growth_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -50.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "4.5",
+            "title": "Rent Growth Annual Pct"
+          },
+          "rental_tax_mode": {
+            "default": "marginal_rate",
+            "enum": [
+              "marginal_rate",
+              "standalone_progressive_table"
+            ],
+            "title": "Rental Tax Mode",
+            "type": "string"
+          },
+          "selic_cdi_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "11.0",
+            "title": "Selic Cdi Annual Pct"
+          },
+          "selling_brokerage_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "6",
+            "title": "Selling Brokerage Pct"
+          },
+          "sensitivity_x_axis": {
+            "default": "vacancy_pct",
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "Sensitivity X Axis",
+            "type": "string"
+          },
+          "sensitivity_x_values": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "maxItems": 7,
+            "title": "Sensitivity X Values",
+            "type": "array"
+          },
+          "sensitivity_y_axis": {
+            "default": "appreciation_annual_pct",
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "Sensitivity Y Axis",
+            "type": "string"
+          },
+          "sensitivity_y_values": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "maxItems": 7,
+            "title": "Sensitivity Y Values",
+            "type": "array"
+          },
+          "tesouro_b3_custody_fee_pct": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0.20",
+            "title": "Tesouro B3 Custody Fee Pct"
+          },
+          "tesouro_ipca_real_rate_pct": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": -10.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "6.5",
+            "title": "Tesouro Ipca Real Rate Pct"
+          },
+          "tr_annual_pct": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Tr Annual Pct"
+          },
+          "vacancy_allowance_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "8.33",
+            "title": "Vacancy Allowance Pct"
+          }
+        },
+        "required": [
+          "purchase_price_brl",
+          "monthly_gross_rent_brl",
+          "fii_benchmarks"
+        ],
+        "title": "RealEstateUnderwritingInput",
+        "type": "object"
+      },
+      "RealEstateUnderwritingInput-Output": {
+        "description": "Validated inputs passed losslessly to the Rust real estate underwriting engine.",
+        "properties": {
+          "amortization_system": {
+            "default": "sac",
+            "enum": [
+              "cash",
+              "sac",
+              "price"
+            ],
+            "title": "Amortization System",
+            "type": "string"
+          },
+          "apply_residential_rollover_exemption": {
+            "default": false,
+            "title": "Apply Residential Rollover Exemption",
+            "type": "boolean"
+          },
+          "down_payment_pct": {
+            "default": "20",
+            "title": "Down Payment Pct",
+            "type": "string"
+          },
+          "expected_appreciation_annual_pct": {
+            "default": "4.5",
+            "title": "Expected Appreciation Annual Pct",
+            "type": "string"
+          },
+          "expected_ipca_annual_pct": {
+            "default": "4.5",
+            "title": "Expected Ipca Annual Pct",
+            "type": "string"
+          },
+          "fii_benchmarks": {
+            "items": {
+              "$ref": "#/components/schemas/FiiBenchmarkInput-Output"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Fii Benchmarks",
+            "type": "array"
+          },
+          "fipezap_reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FipeZapReferenceInput-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "holding_period_years": {
+            "default": 10,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Holding Period Years",
+            "type": "integer"
+          },
+          "initial_capex_brl": {
+            "default": "0",
+            "title": "Initial Capex Brl",
+            "type": "string"
+          },
+          "interest_rate_annual_pct": {
+            "default": "10.5",
+            "title": "Interest Rate Annual Pct",
+            "type": "string"
+          },
+          "itbi_pct": {
+            "default": "3",
+            "title": "Itbi Pct",
+            "type": "string"
+          },
+          "landlord_pays_iptu_condo_year_round": {
+            "default": false,
+            "title": "Landlord Pays Iptu Condo Year Round",
+            "type": "boolean"
+          },
+          "loan_indexer": {
+            "default": "tr",
+            "enum": [
+              "tr",
+              "ipca",
+              "fixed"
+            ],
+            "title": "Loan Indexer",
+            "type": "string"
+          },
+          "loan_term_months": {
+            "default": 360,
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Loan Term Months",
+            "type": "integer"
+          },
+          "maintenance_reserve_pct": {
+            "default": "5",
+            "title": "Maintenance Reserve Pct",
+            "type": "string"
+          },
+          "marginal_rental_tax_pct": {
+            "default": "27.5",
+            "title": "Marginal Rental Tax Pct",
+            "type": "string"
+          },
+          "monthly_condo_fee_brl": {
+            "default": "0",
+            "title": "Monthly Condo Fee Brl",
+            "type": "string"
+          },
+          "monthly_gross_rent_brl": {
+            "title": "Monthly Gross Rent Brl",
+            "type": "string"
+          },
+          "monthly_loan_insurance_and_admin_brl": {
+            "default": "0",
+            "title": "Monthly Loan Insurance And Admin Brl",
+            "type": "string"
+          },
+          "notary_registry_pct": {
+            "default": "1.5",
+            "title": "Notary Registry Pct",
+            "type": "string"
+          },
+          "property_management_pct": {
+            "default": "0",
+            "title": "Property Management Pct",
+            "type": "string"
+          },
+          "property_tax_annual_brl": {
+            "default": "0",
+            "title": "Property Tax Annual Brl",
+            "type": "string"
+          },
+          "purchase_price_brl": {
+            "title": "Purchase Price Brl",
+            "type": "string"
+          },
+          "rent_growth_annual_pct": {
+            "default": "4.5",
+            "title": "Rent Growth Annual Pct",
+            "type": "string"
+          },
+          "rental_tax_mode": {
+            "default": "marginal_rate",
+            "enum": [
+              "marginal_rate",
+              "standalone_progressive_table"
+            ],
+            "title": "Rental Tax Mode",
+            "type": "string"
+          },
+          "selic_cdi_annual_pct": {
+            "default": "11.0",
+            "title": "Selic Cdi Annual Pct",
+            "type": "string"
+          },
+          "selling_brokerage_pct": {
+            "default": "6",
+            "title": "Selling Brokerage Pct",
+            "type": "string"
+          },
+          "sensitivity_x_axis": {
+            "default": "vacancy_pct",
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "Sensitivity X Axis",
+            "type": "string"
+          },
+          "sensitivity_x_values": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 7,
+            "title": "Sensitivity X Values",
+            "type": "array"
+          },
+          "sensitivity_y_axis": {
+            "default": "appreciation_annual_pct",
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "Sensitivity Y Axis",
+            "type": "string"
+          },
+          "sensitivity_y_values": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 7,
+            "title": "Sensitivity Y Values",
+            "type": "array"
+          },
+          "tesouro_b3_custody_fee_pct": {
+            "default": "0.20",
+            "title": "Tesouro B3 Custody Fee Pct",
+            "type": "string"
+          },
+          "tesouro_ipca_real_rate_pct": {
+            "default": "6.5",
+            "title": "Tesouro Ipca Real Rate Pct",
+            "type": "string"
+          },
+          "tr_annual_pct": {
+            "default": "0",
+            "title": "Tr Annual Pct",
+            "type": "string"
+          },
+          "vacancy_allowance_pct": {
+            "default": "8.33",
+            "title": "Vacancy Allowance Pct",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase_price_brl",
+          "monthly_gross_rent_brl",
+          "fii_benchmarks"
+        ],
+        "title": "RealEstateUnderwritingInput",
+        "type": "object"
+      },
+      "RealEstateUnderwritingPreviewResponse": {
+        "description": "Stateless preview output with deterministic Rust result and optional audit warnings.",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/RealEstateUnderwritingResult"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "RealEstateUnderwritingPreviewResponse",
+        "type": "object"
+      },
+      "RealEstateUnderwritingRecord": {
+        "description": "Immutable Workspace-scoped Real Estate Underwriting snapshot.",
+        "properties": {
+          "benchmark_provenance": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkProvenance"
+            },
+            "title": "Benchmark Provenance",
+            "type": "array"
+          },
+          "calculation_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Calculation Hash",
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/RealEstateUnderwritingInput-Output"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "property_segment": {
+            "anyOf": [
+              {
+                "enum": [
+                  "residential",
+                  "commercial"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Segment"
+          },
+          "result": {
+            "$ref": "#/components/schemas/RealEstateUnderwritingResult"
+          },
+          "underwriting_id": {
+            "title": "Underwriting Id",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "underwriting_id",
+          "workspace_id",
+          "name",
+          "inputs",
+          "result",
+          "calculation_hash",
+          "created_at"
+        ],
+        "title": "RealEstateUnderwritingRecord",
+        "type": "object"
+      },
+      "RealEstateUnderwritingRequest": {
+        "description": "Request payload for previewing or persisting a Real Estate Underwriting run.",
+        "properties": {
+          "benchmark_provenance": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkProvenance"
+            },
+            "title": "Benchmark Provenance",
+            "type": "array"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/RealEstateUnderwritingInput-Input"
+          },
+          "name": {
+            "default": "Untitled Property Underwriting",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "property_segment": {
+            "anyOf": [
+              {
+                "enum": [
+                  "residential",
+                  "commercial"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Segment"
+          }
+        },
+        "required": [
+          "inputs"
+        ],
+        "title": "RealEstateUnderwritingRequest",
+        "type": "object"
+      },
+      "RealEstateUnderwritingResult": {
+        "description": "Complete deterministic output returned by salomon-engine.",
+        "properties": {
+          "adjusted_cost_basis_brl": {
+            "title": "Adjusted Cost Basis Brl",
+            "type": "string"
+          },
+          "alternate_amortization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AmortizationComparisonSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "annual_schedule": {
+            "items": {
+              "$ref": "#/components/schemas/AnnualCashFlowRow"
+            },
+            "title": "Annual Schedule",
+            "type": "array"
+          },
+          "calculation_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Calculation Hash",
+            "type": "string"
+          },
+          "cash_sweep_after_tax_brl": {
+            "title": "Cash Sweep After Tax Brl",
+            "type": "string"
+          },
+          "exit_capital_gains_tax_brl": {
+            "title": "Exit Capital Gains Tax Brl",
+            "type": "string"
+          },
+          "fii_legs": {
+            "items": {
+              "$ref": "#/components/schemas/OpportunityCostLegResult"
+            },
+            "title": "Fii Legs",
+            "type": "array"
+          },
+          "fipezap_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FipeZapComparisonResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gross_exit_price_brl": {
+            "title": "Gross Exit Price Brl",
+            "type": "string"
+          },
+          "initial_equity_outlay_brl": {
+            "title": "Initial Equity Outlay Brl",
+            "type": "string"
+          },
+          "initial_loan_principal_brl": {
+            "title": "Initial Loan Principal Brl",
+            "type": "string"
+          },
+          "ipca_deflator_at_exit": {
+            "title": "Ipca Deflator At Exit",
+            "type": "string"
+          },
+          "itbi_brl": {
+            "title": "Itbi Brl",
+            "type": "string"
+          },
+          "notary_registry_brl": {
+            "title": "Notary Registry Brl",
+            "type": "string"
+          },
+          "property_leg": {
+            "$ref": "#/components/schemas/OpportunityCostLegResult"
+          },
+          "remaining_loan_balance_at_exit_brl": {
+            "title": "Remaining Loan Balance At Exit Brl",
+            "type": "string"
+          },
+          "selling_brokerage_brl": {
+            "title": "Selling Brokerage Brl",
+            "type": "string"
+          },
+          "sensitivity_grid": {
+            "$ref": "#/components/schemas/SensitivityGrid"
+          },
+          "tesouro_leg": {
+            "$ref": "#/components/schemas/OpportunityCostLegResult"
+          }
+        },
+        "required": [
+          "initial_equity_outlay_brl",
+          "itbi_brl",
+          "notary_registry_brl",
+          "initial_loan_principal_brl",
+          "adjusted_cost_basis_brl",
+          "gross_exit_price_brl",
+          "selling_brokerage_brl",
+          "exit_capital_gains_tax_brl",
+          "remaining_loan_balance_at_exit_brl",
+          "cash_sweep_after_tax_brl",
+          "ipca_deflator_at_exit",
+          "property_leg",
+          "tesouro_leg",
+          "fii_legs",
+          "annual_schedule",
+          "sensitivity_grid",
+          "calculation_hash"
+        ],
+        "title": "RealEstateUnderwritingResult",
+        "type": "object"
+      },
+      "RealEstateUnderwritingSummary": {
+        "description": "Compact summary row for listing persisted Workspace Real Estate Underwritings.",
+        "properties": {
+          "amortization_system": {
+            "enum": [
+              "cash",
+              "sac",
+              "price"
+            ],
+            "title": "Amortization System",
+            "type": "string"
+          },
+          "calculation_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Calculation Hash",
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "holding_period_years": {
+            "title": "Holding Period Years",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "property_real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Real Net Irr Pct"
+          },
+          "property_segment": {
+            "anyOf": [
+              {
+                "enum": [
+                  "residential",
+                  "commercial"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Segment"
+          },
+          "purchase_price_brl": {
+            "title": "Purchase Price Brl",
+            "type": "string"
+          },
+          "real_spread_vs_tesouro_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Spread Vs Tesouro Pct"
+          },
+          "tesouro_real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tesouro Real Net Irr Pct"
+          },
+          "underwriting_id": {
+            "title": "Underwriting Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "underwriting_id",
+          "name",
+          "purchase_price_brl",
+          "amortization_system",
+          "holding_period_years",
+          "calculation_hash",
+          "created_at"
+        ],
+        "title": "RealEstateUnderwritingSummary",
+        "type": "object"
+      },
       "RecalculateFIIAuditRequest": {
         "description": "Payload for zero-token Rust recalculation using a new share price.",
         "properties": {
@@ -863,6 +2826,194 @@
           }
         },
         "title": "RecalculateFIIAuditRequest",
+        "type": "object"
+      },
+      "SensitivityCell": {
+        "description": "Single cell inside the deterministic 2D stress-test matrix.",
+        "properties": {
+          "irr_status": {
+            "enum": [
+              "converged",
+              "negative_terminal_equity",
+              "no_real_root"
+            ],
+            "title": "Irr Status",
+            "type": "string"
+          },
+          "real_net_irr_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Net Irr Pct"
+          },
+          "real_spread_vs_tesouro_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Real Spread Vs Tesouro Pct"
+          },
+          "real_terminal_net_wealth_brl": {
+            "title": "Real Terminal Net Wealth Brl",
+            "type": "string"
+          },
+          "x_value": {
+            "title": "X Value",
+            "type": "string"
+          },
+          "y_value": {
+            "title": "Y Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "x_value",
+          "y_value",
+          "irr_status",
+          "real_terminal_net_wealth_brl"
+        ],
+        "title": "SensitivityCell",
+        "type": "object"
+      },
+      "SensitivityGrid": {
+        "description": "Deterministic 2D sensitivity matrix computed by salomon-engine.",
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/SensitivityCell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "x_axis": {
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "X Axis",
+            "type": "string"
+          },
+          "x_values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "X Values",
+            "type": "array"
+          },
+          "y_axis": {
+            "enum": [
+              "vacancy_pct",
+              "appreciation_annual_pct",
+              "interest_rate_annual_pct"
+            ],
+            "title": "Y Axis",
+            "type": "string"
+          },
+          "y_values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Y Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "x_axis",
+          "y_axis",
+          "x_values",
+          "y_values",
+          "cells"
+        ],
+        "title": "SensitivityGrid",
+        "type": "object"
+      },
+      "TesouroIpcaBondQuote": {
+        "description": "Single Tesouro IPCA+ Principal (NTN-B Principal) maturity quote.",
+        "properties": {
+          "bond_name": {
+            "minLength": 1,
+            "title": "Bond Name",
+            "type": "string"
+          },
+          "buy_real_rate_pct": {
+            "title": "Buy Real Rate Pct",
+            "type": "string"
+          },
+          "maturity_date": {
+            "format": "date",
+            "title": "Maturity Date",
+            "type": "string"
+          },
+          "reference_date": {
+            "format": "date",
+            "title": "Reference Date",
+            "type": "string"
+          },
+          "sell_real_rate_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sell Real Rate Pct"
+          },
+          "unit_price_brl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Price Brl"
+          },
+          "years_to_maturity": {
+            "title": "Years To Maturity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bond_name",
+          "maturity_date",
+          "years_to_maturity",
+          "buy_real_rate_pct",
+          "reference_date"
+        ],
+        "title": "TesouroIpcaBondQuote",
+        "type": "object"
+      },
+      "TesouroIpcaCurveSnapshot": {
+        "description": "Term structure of Tesouro IPCA+ Principal bonds for maturity matching.",
+        "properties": {
+          "bonds": {
+            "items": {
+              "$ref": "#/components/schemas/TesouroIpcaBondQuote"
+            },
+            "title": "Bonds",
+            "type": "array"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BenchmarkProvenance"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "title": "TesouroIpcaCurveSnapshot",
         "type": "object"
       },
       "ValidationError": {
@@ -914,6 +3065,159 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/benchmarks/fii-quotes/{ticker}": {
+      "get": {
+        "operationId": "get_fii_quote_api_v1_benchmarks_fii_quotes__ticker__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "title": "Ticker",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/B3QuoteSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Fii Quote",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/fipezap": {
+      "get": {
+        "operationId": "get_fipezap_benchmarks_api_v1_benchmarks_fipezap_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          },
+          {
+            "in": "query",
+            "name": "segment",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "residential",
+                    "commercial"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FipeZapSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Fipezap Benchmarks",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/macro": {
+      "get": {
+        "operationId": "get_macro_benchmark_api_v1_benchmarks_macro_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MacroBenchmarkSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Macro Benchmark",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/benchmarks/tesouro-ipca": {
+      "get": {
+        "operationId": "get_tesouro_ipca_curve_api_v1_benchmarks_tesouro_ipca_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TesouroIpcaCurveSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Tesouro Ipca Curve",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
     "/api/v1/calculations/net-yield": {
       "post": {
         "operationId": "calculate_net_yield_api_v1_calculations_net_yield_post",
@@ -1266,6 +3570,282 @@
         "summary": "Health",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/v1/real-estate/underwritings": {
+      "get": {
+        "operationId": "list_underwritings_api_v1_real_estate_underwritings_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RealEstateUnderwritingSummary"
+                  },
+                  "title": "Response List Underwritings Api V1 Real Estate Underwritings Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Underwritings",
+        "tags": [
+          "real-estate"
+        ]
+      },
+      "post": {
+        "operationId": "create_underwriting_api_v1_real_estate_underwritings_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RealEstateUnderwritingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RealEstateUnderwritingRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Underwriting",
+        "tags": [
+          "real-estate"
+        ]
+      }
+    },
+    "/api/v1/real-estate/underwritings/preview": {
+      "post": {
+        "operationId": "preview_underwriting_api_v1_real_estate_underwritings_preview_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RealEstateUnderwritingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RealEstateUnderwritingPreviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Underwriting",
+        "tags": [
+          "real-estate"
+        ]
+      }
+    },
+    "/api/v1/real-estate/underwritings/{underwriting_id}": {
+      "delete": {
+        "operationId": "delete_underwriting_api_v1_real_estate_underwritings__underwriting_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "underwriting_id",
+            "required": true,
+            "schema": {
+              "title": "Underwriting Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Underwriting",
+        "tags": [
+          "real-estate"
+        ]
+      },
+      "get": {
+        "operationId": "get_underwriting_api_v1_real_estate_underwritings__underwriting_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "underwriting_id",
+            "required": true,
+            "schema": {
+              "title": "Underwriting Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RealEstateUnderwritingRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Underwriting",
+        "tags": [
+          "real-estate"
         ]
       }
     }

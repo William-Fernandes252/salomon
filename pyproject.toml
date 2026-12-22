@@ -7,8 +7,11 @@ license = { file = "LICENSE" }
 requires-python = ">=3.15"
 dependencies = [
     "salomon-api",
+    "salomon-b3-quotes-mcp",
     "salomon-core",
+    "salomon-cvm-bcb-mcp",
     "salomon-engine-py",
+    "salomon-market-data",
     "salomon-parsing",
     "salomon-worker",
 ]
@@ -38,14 +41,20 @@ members = [
     "apps/api",
     "apps/worker",
     "crates/salomon-engine-py",
+    "mcp_servers/b3-quotes-mcp",
+    "mcp_servers/cvm-bcb-mcp",
     "packages/core",
+    "packages/market_data",
     "packages/parsing",
 ]
 
 [tool.uv.sources]
 salomon-api = { workspace = true }
+salomon-b3-quotes-mcp = { workspace = true }
 salomon-core = { workspace = true }
+salomon-cvm-bcb-mcp = { workspace = true }
 salomon-engine-py = { workspace = true }
+salomon-market-data = { workspace = true }
 salomon-parsing = { workspace = true }
 salomon-worker = { workspace = true }
 
@@ -55,7 +64,10 @@ line-length = 100
 src = [
     "apps/api/src",
     "apps/worker/src",
+    "mcp_servers/b3-quotes-mcp/src",
+    "mcp_servers/cvm-bcb-mcp/src",
     "packages/core/src",
+    "packages/market_data/src",
     "packages/parsing/src",
     "crates/salomon-engine-py/python",
 ]
@@ -96,8 +108,14 @@ include = [
     "apps/api/migrations",
     "apps/worker/src",
     "apps/worker/tests",
+    "mcp_servers/b3-quotes-mcp/src",
+    "mcp_servers/b3-quotes-mcp/tests",
+    "mcp_servers/cvm-bcb-mcp/src",
+    "mcp_servers/cvm-bcb-mcp/tests",
     "packages/core/src",
     "packages/core/tests",
+    "packages/market_data/src",
+    "packages/market_data/tests",
     "packages/parsing/src",
     "packages/parsing/tests",
     "crates/salomon-engine-py/python",
@@ -112,6 +130,9 @@ markers = [
 testpaths = [
     "apps/api/tests",
     "apps/worker/tests",
+    "mcp_servers/b3-quotes-mcp/tests",
+    "mcp_servers/cvm-bcb-mcp/tests",
     "packages/core/tests",
+    "packages/market_data/tests",
     "packages/parsing/tests",
 ]

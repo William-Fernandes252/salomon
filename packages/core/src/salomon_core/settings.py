@@ -68,6 +68,23 @@ class SalomonSettings(BaseSettings):
     anthropic_max_retries: int = Field(default=4, ge=0, le=10)
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
+    # Market data, Parquet/DuckDB snapshots & external benchmark feeds (ADR-0006 / ADR-0007)
+    parquet_local_dir: str = ".salomon-data/public/parquet"
+    fipezap_xlsx_url: str = (
+        "https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx"
+    )
+    tesouro_csv_url: str = (
+        "https://www.tesourotransparente.gov.br/ckan/dataset/"
+        "df56aa42-484a-4a59-8184-7676580c81e3/resource/"
+        "796d2059-14e9-44e3-80c9-2d9e30b1408f/download/PrecoTaxaTesouroDireto.csv"
+    )
+    brapi_api_token: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("SALOMON_BRAPI_API_TOKEN", "BRAPI_API_TOKEN"),
+    )
+    market_data_cache_ttl_seconds: int = Field(default=900, ge=0, le=86400)
+    enable_live_benchmark_fallback: bool = True
+
     @model_validator(mode="after")
     def _reject_unauthenticated_saas(self) -> Self:
         """Fail closed: a hosted multi-tenant deployment must never run single-user auth."""

@@ -4,6 +4,74 @@
  */
 
 export interface paths {
+    "/api/v1/benchmarks/fii-quotes/{ticker}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Fii Quote */
+        get: operations["get_fii_quote_api_v1_benchmarks_fii_quotes__ticker__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/benchmarks/fipezap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Fipezap Benchmarks */
+        get: operations["get_fipezap_benchmarks_api_v1_benchmarks_fipezap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/benchmarks/macro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Macro Benchmark */
+        get: operations["get_macro_benchmark_api_v1_benchmarks_macro_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/benchmarks/tesouro-ipca": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Tesouro Ipca Curve */
+        get: operations["get_tesouro_ipca_curve_api_v1_benchmarks_tesouro_ipca_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculations/net-yield": {
         parameters: {
             query?: never;
@@ -107,10 +175,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/real-estate/underwritings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Underwritings */
+        get: operations["list_underwritings_api_v1_real_estate_underwritings_get"];
+        put?: never;
+        /** Create Underwriting */
+        post: operations["create_underwriting_api_v1_real_estate_underwritings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/real-estate/underwritings/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Underwriting */
+        post: operations["preview_underwriting_api_v1_real_estate_underwritings_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/real-estate/underwritings/{underwriting_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Underwriting */
+        get: operations["get_underwriting_api_v1_real_estate_underwritings__underwriting_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Underwriting */
+        delete: operations["delete_underwriting_api_v1_real_estate_underwritings__underwriting_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AmortizationComparisonSummary
+         * @description Side-by-side summary comparing SAC vs. PRICE under identical deal assumptions.
+         */
+        AmortizationComparisonSummary: {
+            /**
+             * Amortization System
+             * @enum {string}
+             */
+            amortization_system: "cash" | "sac" | "price";
+            /** First Installment Brl */
+            first_installment_brl: string;
+            /**
+             * Irr Status
+             * @enum {string}
+             */
+            irr_status: "converged" | "negative_terminal_equity" | "no_real_root";
+            /** Last Installment Brl */
+            last_installment_brl: string;
+            /** Nominal Net Irr Pct */
+            nominal_net_irr_pct?: string | null;
+            /** Real Net Irr Pct */
+            real_net_irr_pct?: string | null;
+            /** Real Spread Vs Tesouro Pct */
+            real_spread_vs_tesouro_pct?: string | null;
+            /** Real Terminal Net Wealth Brl */
+            real_terminal_net_wealth_brl: string;
+            /** Total Interest Paid Brl */
+            total_interest_paid_brl: string;
+            /** Total Out Of Pocket Brl */
+            total_out_of_pocket_brl: string;
+        };
+        /**
+         * AnnualCashFlowRow
+         * @description Annual rollup of direct property rent, operating costs, debt service, and equity.
+         */
+        AnnualCashFlowRow: {
+            /** Debt Service Amortization Brl */
+            debt_service_amortization_brl: string;
+            /** Debt Service Fees Brl */
+            debt_service_fees_brl: string;
+            /** Debt Service Interest Brl */
+            debt_service_interest_brl: string;
+            /** Ending Loan Balance Brl */
+            ending_loan_balance_brl: string;
+            /** Estimated Property Value Brl */
+            estimated_property_value_brl: string;
+            /** Gross Rent Brl */
+            gross_rent_brl: string;
+            /** Net Cash Flow Brl */
+            net_cash_flow_brl: string;
+            /** Operating Costs And Tax Brl */
+            operating_costs_and_tax_brl: string;
+            /** Out Of Pocket Contribution Brl */
+            out_of_pocket_contribution_brl: string;
+            /** Year */
+            year: number;
+        };
+        /**
+         * B3QuoteSnapshot
+         * @description Point-in-time B3 equity or FII quote separating price from cash distributions.
+         */
+        B3QuoteSnapshot: {
+            /**
+             * Currency
+             * @default BRL
+             * @constant
+             */
+            currency: "BRL";
+            provenance: components["schemas"]["BenchmarkProvenance"];
+            /** Quoted At */
+            quoted_at?: string | null;
+            /** Regular Market Price Brl */
+            regular_market_price_brl: string;
+            /** Short Name */
+            short_name?: string | null;
+            /** Split Adjusted Price Brl */
+            split_adjusted_price_brl?: string | null;
+            /** Ticker */
+            ticker: string;
+            /** Trailing 12M Distributions Brl */
+            trailing_12m_distributions_brl?: string | null;
+            /** Trailing Monthly Headline Yield Pct */
+            trailing_monthly_headline_yield_pct?: string | null;
+            /**
+             * Yield Label
+             * @default unverified_headline_yield
+             * @constant
+             */
+            yield_label: "unverified_headline_yield";
+        };
+        /**
+         * BenchmarkProvenance
+         * @description Explicit lineage metadata attached to every market benchmark payload.
+         */
+        BenchmarkProvenance: {
+            /** As Of Date */
+            as_of_date?: string | null;
+            /** Dataset */
+            dataset: string;
+            /** Detail */
+            detail?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "parquet_snapshot" | "live_fetch" | "manual";
+            /**
+             * Stale
+             * @default false
+             */
+            stale: boolean;
+        };
         /** Body_create_fii_audit_api_v1_fii_audits_post */
         Body_create_fii_audit_api_v1_fii_audits_post: {
             /**
@@ -337,6 +571,130 @@ export interface components {
             yield_verification_status: "verified_sustainable" | "subsidized_distribution" | "negative_recurring_result" | "reported_yield_discrepancy" | "unverifiable_missing_price" | "dre_mismatch";
         };
         /**
+         * FiiBenchmarkInput
+         * @description Liquid Brazilian FII benchmark input for Opportunity-Cost Comparison.
+         */
+        "FiiBenchmarkInput-Input": {
+            /** Expected Price Appreciation Annual Pct */
+            expected_price_appreciation_annual_pct: number | string;
+            /** Monthly Recurring Yield Pct */
+            monthly_recurring_yield_pct: number | string;
+            /** Source Audit Id */
+            source_audit_id?: string | null;
+            /** Ticker */
+            ticker: string;
+            /**
+             * Yield Source
+             * @default manual_recurring
+             * @enum {string}
+             */
+            yield_source: "verified_audit_recurring" | "manual_recurring" | "unverified_headline_yield";
+        };
+        /**
+         * FiiBenchmarkInput
+         * @description Liquid Brazilian FII benchmark input for Opportunity-Cost Comparison.
+         */
+        "FiiBenchmarkInput-Output": {
+            /** Expected Price Appreciation Annual Pct */
+            expected_price_appreciation_annual_pct: string;
+            /** Monthly Recurring Yield Pct */
+            monthly_recurring_yield_pct: string;
+            /** Source Audit Id */
+            source_audit_id?: string | null;
+            /** Ticker */
+            ticker: string;
+            /**
+             * Yield Source
+             * @default manual_recurring
+             * @enum {string}
+             */
+            yield_source: "verified_audit_recurring" | "manual_recurring" | "unverified_headline_yield";
+        };
+        /**
+         * FipeZapCityBenchmark
+         * @description Monthly FipeZAP residential or commercial price/m2 and rental yield benchmark.
+         */
+        FipeZapCityBenchmark: {
+            /** Avg Rent Price M2 Brl */
+            avg_rent_price_m2_brl?: string | null;
+            /** Avg Sale Price M2 Brl */
+            avg_sale_price_m2_brl?: string | null;
+            /** City */
+            city: string;
+            /** Gross Yield Pct */
+            gross_yield_pct?: string | null;
+            /** Month */
+            month: string;
+            /**
+             * Segment
+             * @enum {string}
+             */
+            segment: "residential" | "commercial";
+        };
+        /**
+         * FipeZapComparisonResult
+         * @description Informational comparison of property per-m2 metrics against FipeZAP averages.
+         */
+        FipeZapComparisonResult: {
+            /** Area Sqm */
+            area_sqm: string;
+            /** Fipezap Avg Rent Price M2 Brl */
+            fipezap_avg_rent_price_m2_brl?: string | null;
+            /** Fipezap Avg Sale Price M2 Brl */
+            fipezap_avg_sale_price_m2_brl?: string | null;
+            /** Fipezap Gross Yield Pct */
+            fipezap_gross_yield_pct?: string | null;
+            /** Gross Yield Vs Fipezap Pp */
+            gross_yield_vs_fipezap_pp?: string | null;
+            /** Property Gross Yield Pct */
+            property_gross_yield_pct: string;
+            /** Property Price Per Sqm Brl */
+            property_price_per_sqm_brl: string;
+            /** Property Rent Per Sqm Brl */
+            property_rent_per_sqm_brl: string;
+            /** Rent Vs Fipezap Pct */
+            rent_vs_fipezap_pct?: string | null;
+            /** Sale Price Vs Fipezap Pct */
+            sale_price_vs_fipezap_pct?: string | null;
+        };
+        /**
+         * FipeZapReferenceInput
+         * @description Optional FipeZAP reference averages for informational per-m2 sanity checks.
+         */
+        "FipeZapReferenceInput-Input": {
+            /** Area Sqm */
+            area_sqm: number | string;
+            /** Avg Rent Price M2 Brl */
+            avg_rent_price_m2_brl?: number | string | null;
+            /** Avg Sale Price M2 Brl */
+            avg_sale_price_m2_brl?: number | string | null;
+            /** Gross Yield Pct */
+            gross_yield_pct?: number | string | null;
+        };
+        /**
+         * FipeZapReferenceInput
+         * @description Optional FipeZAP reference averages for informational per-m2 sanity checks.
+         */
+        "FipeZapReferenceInput-Output": {
+            /** Area Sqm */
+            area_sqm: string;
+            /** Avg Rent Price M2 Brl */
+            avg_rent_price_m2_brl?: string | null;
+            /** Avg Sale Price M2 Brl */
+            avg_sale_price_m2_brl?: string | null;
+            /** Gross Yield Pct */
+            gross_yield_pct?: string | null;
+        };
+        /**
+         * FipeZapSnapshot
+         * @description Collection of FipeZAP city/segment benchmarks with provenance.
+         */
+        FipeZapSnapshot: {
+            /** Items */
+            items?: components["schemas"]["FipeZapCityBenchmark"][];
+            provenance: components["schemas"]["BenchmarkProvenance"];
+        };
+        /**
          * GroundedMetric
          * @description Source-extracted quantitative value with explicit verification status and citations.
          */
@@ -389,6 +747,23 @@ export interface components {
             status: "ok";
         };
         /**
+         * MacroBenchmarkSnapshot
+         * @description Latest Brazilian macro rates used for underwriting defaults and real deflation.
+         */
+        MacroBenchmarkSnapshot: {
+            /** Cdi Annual Pct */
+            cdi_annual_pct?: string | null;
+            /** Focus Ipca Median Pct */
+            focus_ipca_median_pct?: string | null;
+            /** Ipca 12M Pct */
+            ipca_12m_pct?: string | null;
+            provenance: components["schemas"]["BenchmarkProvenance"];
+            /** Selic Target Annual Pct */
+            selic_target_annual_pct?: string | null;
+            /** Tr Annual Pct */
+            tr_annual_pct?: string | null;
+        };
+        /**
          * NetYieldRequest
          * @description Inputs for deterministic after-tax yield calculation in Rust.
          */
@@ -413,12 +788,600 @@ export interface components {
             net_yield_pct: string;
         };
         /**
+         * OpportunityCostLegResult
+         * @description Standardized Opportunity-Cost Comparison result for one asset leg.
+         */
+        OpportunityCostLegResult: {
+            /** Asset Class */
+            asset_class: string;
+            /** Gross Terminal Wealth Brl */
+            gross_terminal_wealth_brl: string;
+            /** Initial Equity Outlay Brl */
+            initial_equity_outlay_brl: string;
+            /**
+             * Irr Status
+             * @enum {string}
+             */
+            irr_status: "converged" | "negative_terminal_equity" | "no_real_root";
+            /** Label */
+            label: string;
+            /** Leg Id */
+            leg_id: string;
+            /** Liquidation Tax Brl */
+            liquidation_tax_brl: string;
+            /** Nominal Net Irr Pct */
+            nominal_net_irr_pct?: string | null;
+            /** Nominal Terminal Net Wealth Brl */
+            nominal_terminal_net_wealth_brl: string;
+            /** Peak Cumulative Outlay Brl */
+            peak_cumulative_outlay_brl: string;
+            /** Real Net Irr Pct */
+            real_net_irr_pct?: string | null;
+            /** Real Spread Vs Tesouro Pct */
+            real_spread_vs_tesouro_pct?: string | null;
+            /** Real Terminal Net Wealth Brl */
+            real_terminal_net_wealth_brl: string;
+            /** Source Audit Id */
+            source_audit_id?: string | null;
+            /** Standalone Nominal Net Irr Pct */
+            standalone_nominal_net_irr_pct?: string | null;
+            /** Standalone Real Net Irr Pct */
+            standalone_real_net_irr_pct?: string | null;
+            /** Total Out Of Pocket Brl */
+            total_out_of_pocket_brl: string;
+            /** Yield Source */
+            yield_source?: ("verified_audit_recurring" | "manual_recurring" | "unverified_headline_yield") | null;
+        };
+        /**
+         * RealEstateUnderwritingInput
+         * @description Validated inputs passed losslessly to the Rust real estate underwriting engine.
+         */
+        "RealEstateUnderwritingInput-Input": {
+            /**
+             * Amortization System
+             * @default sac
+             * @enum {string}
+             */
+            amortization_system: "cash" | "sac" | "price";
+            /**
+             * Apply Residential Rollover Exemption
+             * @default false
+             */
+            apply_residential_rollover_exemption: boolean;
+            /**
+             * Down Payment Pct
+             * @default 20
+             */
+            down_payment_pct: number | string;
+            /**
+             * Expected Appreciation Annual Pct
+             * @default 4.5
+             */
+            expected_appreciation_annual_pct: number | string;
+            /**
+             * Expected Ipca Annual Pct
+             * @default 4.5
+             */
+            expected_ipca_annual_pct: number | string;
+            /** Fii Benchmarks */
+            fii_benchmarks: components["schemas"]["FiiBenchmarkInput-Input"][];
+            fipezap_reference?: components["schemas"]["FipeZapReferenceInput-Input"] | null;
+            /**
+             * Holding Period Years
+             * @default 10
+             */
+            holding_period_years: number;
+            /**
+             * Initial Capex Brl
+             * @default 0
+             */
+            initial_capex_brl: number | string;
+            /**
+             * Interest Rate Annual Pct
+             * @default 10.5
+             */
+            interest_rate_annual_pct: number | string;
+            /**
+             * Itbi Pct
+             * @default 3
+             */
+            itbi_pct: number | string;
+            /**
+             * Landlord Pays Iptu Condo Year Round
+             * @default false
+             */
+            landlord_pays_iptu_condo_year_round: boolean;
+            /**
+             * Loan Indexer
+             * @default tr
+             * @enum {string}
+             */
+            loan_indexer: "tr" | "ipca" | "fixed";
+            /**
+             * Loan Term Months
+             * @default 360
+             */
+            loan_term_months: number;
+            /**
+             * Maintenance Reserve Pct
+             * @default 5
+             */
+            maintenance_reserve_pct: number | string;
+            /**
+             * Marginal Rental Tax Pct
+             * @default 27.5
+             */
+            marginal_rental_tax_pct: number | string;
+            /**
+             * Monthly Condo Fee Brl
+             * @default 0
+             */
+            monthly_condo_fee_brl: number | string;
+            /** Monthly Gross Rent Brl */
+            monthly_gross_rent_brl: number | string;
+            /**
+             * Monthly Loan Insurance And Admin Brl
+             * @default 0
+             */
+            monthly_loan_insurance_and_admin_brl: number | string;
+            /**
+             * Notary Registry Pct
+             * @default 1.5
+             */
+            notary_registry_pct: number | string;
+            /**
+             * Property Management Pct
+             * @default 0
+             */
+            property_management_pct: number | string;
+            /**
+             * Property Tax Annual Brl
+             * @default 0
+             */
+            property_tax_annual_brl: number | string;
+            /** Purchase Price Brl */
+            purchase_price_brl: number | string;
+            /**
+             * Rent Growth Annual Pct
+             * @default 4.5
+             */
+            rent_growth_annual_pct: number | string;
+            /**
+             * Rental Tax Mode
+             * @default marginal_rate
+             * @enum {string}
+             */
+            rental_tax_mode: "marginal_rate" | "standalone_progressive_table";
+            /**
+             * Selic Cdi Annual Pct
+             * @default 11.0
+             */
+            selic_cdi_annual_pct: number | string;
+            /**
+             * Selling Brokerage Pct
+             * @default 6
+             */
+            selling_brokerage_pct: number | string;
+            /**
+             * Sensitivity X Axis
+             * @default vacancy_pct
+             * @enum {string}
+             */
+            sensitivity_x_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** Sensitivity X Values */
+            sensitivity_x_values?: (number | string)[];
+            /**
+             * Sensitivity Y Axis
+             * @default appreciation_annual_pct
+             * @enum {string}
+             */
+            sensitivity_y_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** Sensitivity Y Values */
+            sensitivity_y_values?: (number | string)[];
+            /**
+             * Tesouro B3 Custody Fee Pct
+             * @default 0.20
+             */
+            tesouro_b3_custody_fee_pct: number | string;
+            /**
+             * Tesouro Ipca Real Rate Pct
+             * @default 6.5
+             */
+            tesouro_ipca_real_rate_pct: number | string;
+            /**
+             * Tr Annual Pct
+             * @default 0
+             */
+            tr_annual_pct: number | string;
+            /**
+             * Vacancy Allowance Pct
+             * @default 8.33
+             */
+            vacancy_allowance_pct: number | string;
+        };
+        /**
+         * RealEstateUnderwritingInput
+         * @description Validated inputs passed losslessly to the Rust real estate underwriting engine.
+         */
+        "RealEstateUnderwritingInput-Output": {
+            /**
+             * Amortization System
+             * @default sac
+             * @enum {string}
+             */
+            amortization_system: "cash" | "sac" | "price";
+            /**
+             * Apply Residential Rollover Exemption
+             * @default false
+             */
+            apply_residential_rollover_exemption: boolean;
+            /**
+             * Down Payment Pct
+             * @default 20
+             */
+            down_payment_pct: string;
+            /**
+             * Expected Appreciation Annual Pct
+             * @default 4.5
+             */
+            expected_appreciation_annual_pct: string;
+            /**
+             * Expected Ipca Annual Pct
+             * @default 4.5
+             */
+            expected_ipca_annual_pct: string;
+            /** Fii Benchmarks */
+            fii_benchmarks: components["schemas"]["FiiBenchmarkInput-Output"][];
+            fipezap_reference?: components["schemas"]["FipeZapReferenceInput-Output"] | null;
+            /**
+             * Holding Period Years
+             * @default 10
+             */
+            holding_period_years: number;
+            /**
+             * Initial Capex Brl
+             * @default 0
+             */
+            initial_capex_brl: string;
+            /**
+             * Interest Rate Annual Pct
+             * @default 10.5
+             */
+            interest_rate_annual_pct: string;
+            /**
+             * Itbi Pct
+             * @default 3
+             */
+            itbi_pct: string;
+            /**
+             * Landlord Pays Iptu Condo Year Round
+             * @default false
+             */
+            landlord_pays_iptu_condo_year_round: boolean;
+            /**
+             * Loan Indexer
+             * @default tr
+             * @enum {string}
+             */
+            loan_indexer: "tr" | "ipca" | "fixed";
+            /**
+             * Loan Term Months
+             * @default 360
+             */
+            loan_term_months: number;
+            /**
+             * Maintenance Reserve Pct
+             * @default 5
+             */
+            maintenance_reserve_pct: string;
+            /**
+             * Marginal Rental Tax Pct
+             * @default 27.5
+             */
+            marginal_rental_tax_pct: string;
+            /**
+             * Monthly Condo Fee Brl
+             * @default 0
+             */
+            monthly_condo_fee_brl: string;
+            /** Monthly Gross Rent Brl */
+            monthly_gross_rent_brl: string;
+            /**
+             * Monthly Loan Insurance And Admin Brl
+             * @default 0
+             */
+            monthly_loan_insurance_and_admin_brl: string;
+            /**
+             * Notary Registry Pct
+             * @default 1.5
+             */
+            notary_registry_pct: string;
+            /**
+             * Property Management Pct
+             * @default 0
+             */
+            property_management_pct: string;
+            /**
+             * Property Tax Annual Brl
+             * @default 0
+             */
+            property_tax_annual_brl: string;
+            /** Purchase Price Brl */
+            purchase_price_brl: string;
+            /**
+             * Rent Growth Annual Pct
+             * @default 4.5
+             */
+            rent_growth_annual_pct: string;
+            /**
+             * Rental Tax Mode
+             * @default marginal_rate
+             * @enum {string}
+             */
+            rental_tax_mode: "marginal_rate" | "standalone_progressive_table";
+            /**
+             * Selic Cdi Annual Pct
+             * @default 11.0
+             */
+            selic_cdi_annual_pct: string;
+            /**
+             * Selling Brokerage Pct
+             * @default 6
+             */
+            selling_brokerage_pct: string;
+            /**
+             * Sensitivity X Axis
+             * @default vacancy_pct
+             * @enum {string}
+             */
+            sensitivity_x_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** Sensitivity X Values */
+            sensitivity_x_values?: string[];
+            /**
+             * Sensitivity Y Axis
+             * @default appreciation_annual_pct
+             * @enum {string}
+             */
+            sensitivity_y_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** Sensitivity Y Values */
+            sensitivity_y_values?: string[];
+            /**
+             * Tesouro B3 Custody Fee Pct
+             * @default 0.20
+             */
+            tesouro_b3_custody_fee_pct: string;
+            /**
+             * Tesouro Ipca Real Rate Pct
+             * @default 6.5
+             */
+            tesouro_ipca_real_rate_pct: string;
+            /**
+             * Tr Annual Pct
+             * @default 0
+             */
+            tr_annual_pct: string;
+            /**
+             * Vacancy Allowance Pct
+             * @default 8.33
+             */
+            vacancy_allowance_pct: string;
+        };
+        /**
+         * RealEstateUnderwritingPreviewResponse
+         * @description Stateless preview output with deterministic Rust result and optional audit warnings.
+         */
+        RealEstateUnderwritingPreviewResponse: {
+            result: components["schemas"]["RealEstateUnderwritingResult"];
+            /** Warnings */
+            warnings?: string[];
+        };
+        /**
+         * RealEstateUnderwritingRecord
+         * @description Immutable Workspace-scoped Real Estate Underwriting snapshot.
+         */
+        RealEstateUnderwritingRecord: {
+            /** Benchmark Provenance */
+            benchmark_provenance?: components["schemas"]["BenchmarkProvenance"][];
+            /** Calculation Hash */
+            calculation_hash: string;
+            /** City */
+            city?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            inputs: components["schemas"]["RealEstateUnderwritingInput-Output"];
+            /** Name */
+            name: string;
+            /** Property Segment */
+            property_segment?: ("residential" | "commercial") | null;
+            result: components["schemas"]["RealEstateUnderwritingResult"];
+            /** Underwriting Id */
+            underwriting_id: string;
+            /** Warnings */
+            warnings?: string[];
+            /** Workspace Id */
+            workspace_id: string;
+        };
+        /**
+         * RealEstateUnderwritingRequest
+         * @description Request payload for previewing or persisting a Real Estate Underwriting run.
+         */
+        RealEstateUnderwritingRequest: {
+            /** Benchmark Provenance */
+            benchmark_provenance?: components["schemas"]["BenchmarkProvenance"][];
+            /** City */
+            city?: string | null;
+            inputs: components["schemas"]["RealEstateUnderwritingInput-Input"];
+            /**
+             * Name
+             * @default Untitled Property Underwriting
+             */
+            name: string;
+            /** Property Segment */
+            property_segment?: ("residential" | "commercial") | null;
+        };
+        /**
+         * RealEstateUnderwritingResult
+         * @description Complete deterministic output returned by salomon-engine.
+         */
+        RealEstateUnderwritingResult: {
+            /** Adjusted Cost Basis Brl */
+            adjusted_cost_basis_brl: string;
+            alternate_amortization?: components["schemas"]["AmortizationComparisonSummary"] | null;
+            /** Annual Schedule */
+            annual_schedule: components["schemas"]["AnnualCashFlowRow"][];
+            /** Calculation Hash */
+            calculation_hash: string;
+            /** Cash Sweep After Tax Brl */
+            cash_sweep_after_tax_brl: string;
+            /** Exit Capital Gains Tax Brl */
+            exit_capital_gains_tax_brl: string;
+            /** Fii Legs */
+            fii_legs: components["schemas"]["OpportunityCostLegResult"][];
+            fipezap_comparison?: components["schemas"]["FipeZapComparisonResult"] | null;
+            /** Gross Exit Price Brl */
+            gross_exit_price_brl: string;
+            /** Initial Equity Outlay Brl */
+            initial_equity_outlay_brl: string;
+            /** Initial Loan Principal Brl */
+            initial_loan_principal_brl: string;
+            /** Ipca Deflator At Exit */
+            ipca_deflator_at_exit: string;
+            /** Itbi Brl */
+            itbi_brl: string;
+            /** Notary Registry Brl */
+            notary_registry_brl: string;
+            property_leg: components["schemas"]["OpportunityCostLegResult"];
+            /** Remaining Loan Balance At Exit Brl */
+            remaining_loan_balance_at_exit_brl: string;
+            /** Selling Brokerage Brl */
+            selling_brokerage_brl: string;
+            sensitivity_grid: components["schemas"]["SensitivityGrid"];
+            tesouro_leg: components["schemas"]["OpportunityCostLegResult"];
+        };
+        /**
+         * RealEstateUnderwritingSummary
+         * @description Compact summary row for listing persisted Workspace Real Estate Underwritings.
+         */
+        RealEstateUnderwritingSummary: {
+            /**
+             * Amortization System
+             * @enum {string}
+             */
+            amortization_system: "cash" | "sac" | "price";
+            /** Calculation Hash */
+            calculation_hash: string;
+            /** City */
+            city?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Holding Period Years */
+            holding_period_years: number;
+            /** Name */
+            name: string;
+            /** Property Real Net Irr Pct */
+            property_real_net_irr_pct?: string | null;
+            /** Property Segment */
+            property_segment?: ("residential" | "commercial") | null;
+            /** Purchase Price Brl */
+            purchase_price_brl: string;
+            /** Real Spread Vs Tesouro Pct */
+            real_spread_vs_tesouro_pct?: string | null;
+            /** Tesouro Real Net Irr Pct */
+            tesouro_real_net_irr_pct?: string | null;
+            /** Underwriting Id */
+            underwriting_id: string;
+        };
+        /**
          * RecalculateFIIAuditRequest
          * @description Payload for zero-token Rust recalculation using a new share price.
          */
         RecalculateFIIAuditRequest: {
             /** Reference Share Price Brl */
             reference_share_price_brl?: number | string | null;
+        };
+        /**
+         * SensitivityCell
+         * @description Single cell inside the deterministic 2D stress-test matrix.
+         */
+        SensitivityCell: {
+            /**
+             * Irr Status
+             * @enum {string}
+             */
+            irr_status: "converged" | "negative_terminal_equity" | "no_real_root";
+            /** Real Net Irr Pct */
+            real_net_irr_pct?: string | null;
+            /** Real Spread Vs Tesouro Pct */
+            real_spread_vs_tesouro_pct?: string | null;
+            /** Real Terminal Net Wealth Brl */
+            real_terminal_net_wealth_brl: string;
+            /** X Value */
+            x_value: string;
+            /** Y Value */
+            y_value: string;
+        };
+        /**
+         * SensitivityGrid
+         * @description Deterministic 2D sensitivity matrix computed by salomon-engine.
+         */
+        SensitivityGrid: {
+            /** Cells */
+            cells: components["schemas"]["SensitivityCell"][];
+            /**
+             * X Axis
+             * @enum {string}
+             */
+            x_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** X Values */
+            x_values: string[];
+            /**
+             * Y Axis
+             * @enum {string}
+             */
+            y_axis: "vacancy_pct" | "appreciation_annual_pct" | "interest_rate_annual_pct";
+            /** Y Values */
+            y_values: string[];
+        };
+        /**
+         * TesouroIpcaBondQuote
+         * @description Single Tesouro IPCA+ Principal (NTN-B Principal) maturity quote.
+         */
+        TesouroIpcaBondQuote: {
+            /** Bond Name */
+            bond_name: string;
+            /** Buy Real Rate Pct */
+            buy_real_rate_pct: string;
+            /**
+             * Maturity Date
+             * Format: date
+             */
+            maturity_date: string;
+            /**
+             * Reference Date
+             * Format: date
+             */
+            reference_date: string;
+            /** Sell Real Rate Pct */
+            sell_real_rate_pct?: string | null;
+            /** Unit Price Brl */
+            unit_price_brl?: string | null;
+            /** Years To Maturity */
+            years_to_maturity: string;
+        };
+        /**
+         * TesouroIpcaCurveSnapshot
+         * @description Term structure of Tesouro IPCA+ Principal bonds for maturity matching.
+         */
+        TesouroIpcaCurveSnapshot: {
+            /** Bonds */
+            bonds?: components["schemas"]["TesouroIpcaBondQuote"][];
+            provenance: components["schemas"]["BenchmarkProvenance"];
         };
         /** ValidationError */
         ValidationError: {
@@ -442,6 +1405,109 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_fii_quote_api_v1_benchmarks_fii_quotes__ticker__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticker: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["B3QuoteSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_fipezap_benchmarks_api_v1_benchmarks_fipezap_get: {
+        parameters: {
+            query?: {
+                city?: string | null;
+                segment?: ("residential" | "commercial") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FipeZapSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_macro_benchmark_api_v1_benchmarks_macro_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MacroBenchmarkSnapshot"];
+                };
+            };
+        };
+    };
+    get_tesouro_ipca_curve_api_v1_benchmarks_tesouro_ipca_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TesouroIpcaCurveSnapshot"];
+                };
+            };
+        };
+    };
     calculate_net_yield_api_v1_calculations_net_yield_post: {
         parameters: {
             query?: never;
@@ -661,6 +1727,171 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    list_underwritings_api_v1_real_estate_underwritings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealEstateUnderwritingSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_underwriting_api_v1_real_estate_underwritings_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealEstateUnderwritingRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealEstateUnderwritingRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_underwriting_api_v1_real_estate_underwritings_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealEstateUnderwritingRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealEstateUnderwritingPreviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_underwriting_api_v1_real_estate_underwritings__underwriting_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                underwriting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealEstateUnderwritingRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_underwriting_api_v1_real_estate_underwritings__underwriting_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                underwriting_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
