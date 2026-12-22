@@ -15,14 +15,23 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 import salomon_engine_py as engine
 from salomon_api.auth import create_auth_provider, create_credential_provider
 from salomon_api.extraction.anthropic_fii_extractor import AnthropicFIIAuditExtractor
+from salomon_api.routes.benchmarks import create_benchmarks_router
 from salomon_api.routes.fii_audits import create_fii_router
+from salomon_api.routes.real_estate import create_real_estate_router
 from salomon_api.services.fii_audit_service import FIIAuditService
+from salomon_api.services.real_estate_service import RealEstateUnderwritingService
 from salomon_api.storage.db import create_session_factory
 from salomon_api.storage.in_memory_fii_repo import (
     InMemoryDocumentStore,
     InMemoryFIIAuditRepository,
 )
+from salomon_api.storage.in_memory_real_estate_repo import (
+    InMemoryRealEstateUnderwritingRepository,
+)
 from salomon_api.storage.postgres_fii_repo import PostgresFIIAuditRepository
+from salomon_api.storage.postgres_real_estate_repo import (
+    PostgresRealEstateUnderwritingRepository,
+)
 from salomon_api.storage.s3_store import ObstoreDocumentStore
 from salomon_core.domain import PercentagePoints
 from salomon_core.ports import (
@@ -31,8 +40,11 @@ from salomon_core.ports import (
     DocumentStore,
     FIIAuditExtractor,
     FIIAuditRepository,
+    MarketBenchmarkReader,
+    RealEstateUnderwritingRepository,
 )
 from salomon_core.settings import DeploymentMode, Edition, SalomonSettings
+from salomon_market_data import DuckDbMarketBenchmarkReader
 
 
 class HealthResponse(BaseModel):
@@ -62,10 +74,18 @@ class NetYieldResponse(BaseModel):
 
 def _build_default_storage(
     settings: SalomonSettings,
-) -> tuple[FIIAuditRepository, DocumentStore, AsyncEngine | None]:
+) -> tuple[
+    FIIAuditRepository,
+    RealEstateUnderwritingRepository,
+    DocumentStore,
+    AsyncEngine | None,
+]:
     if settings.storage_backend == "postgres":
         db_engine, session_factory = create_session_factory(settings.database_url)
         repo: FIIAuditRepository = PostgresFIIAuditRepository(session_factory)
+        re_repo: RealEstateUnderwritingRepository = PostgresRealEstateUnderwritingRepository(
+            session_factory
+        )
         store: DocumentStore = ObstoreDocumentStore(
             bucket=settings.s3_bucket,
             endpoint_url=settings.s3_endpoint_url,
@@ -73,16 +93,23 @@ def _build_default_storage(
             access_key=settings.s3_access_key,
             secret_key=settings.s3_secret_key.get_secret_value(),
         )
-        return (repo, store, db_engine)
+        return (repo, re_repo, store, db_engine)
 
-    return (InMemoryFIIAuditRepository(), InMemoryDocumentStore(), None)
+    return (
+        InMemoryFIIAuditRepository(),
+        InMemoryRealEstateUnderwritingRepository(),
+        InMemoryDocumentStore(),
+        None,
+    )
 
 
 def create_app(
     settings: SalomonSettings | None = None,
     *,
     repository: FIIAuditRepository | None = None,
+    real_estate_repository: RealEstateUnderwritingRepository | None = None,
     document_store: DocumentStore | None = None,
+    benchmark_reader: MarketBenchmarkReader | None = None,
     extractor: FIIAuditExtractor | None = None,
     auth_provider: AuthProvider | None = None,
     credential_provider: CredentialProvider | None = None,
@@ -91,13 +118,22 @@ def create_app(
     runtime_settings = settings or SalomonSettings()
 
     db_engine_to_dispose: AsyncEngine | None = None
-    if repository is None or document_store is None:
-        default_repo, default_store, db_engine_to_dispose = _build_default_storage(runtime_settings)
+    if repository is None or real_estate_repository is None or document_store is None:
+        default_repo, default_re_repo, default_store, db_engine_to_dispose = _build_default_storage(
+            runtime_settings
+        )
         resolved_repo = repository or default_repo
+        resolved_re_repo = real_estate_repository or default_re_repo
         resolved_store = document_store or default_store
     else:
         resolved_repo = repository
+        resolved_re_repo = real_estate_repository
         resolved_store = document_store
+
+    resolved_benchmarks: MarketBenchmarkReader = benchmark_reader or DuckDbMarketBenchmarkReader(
+        settings=runtime_settings,
+        document_store=resolved_store if runtime_settings.storage_backend == "postgres" else None,
+    )
 
     resolved_auth = create_auth_provider(runtime_settings, auth_provider=auth_provider)
     resolved_credentials = credential_provider or create_credential_provider(runtime_settings)
@@ -172,6 +208,15 @@ def create_app(
         extractor_factory=build_extractor,
     )
     application.include_router(create_fii_router(service=fii_service, auth_provider=resolved_auth))
+
+    real_estate_service = RealEstateUnderwritingService(
+        repository=resolved_re_repo,
+        fii_repository=resolved_repo,
+    )
+    application.include_router(
+        create_real_estate_router(service=real_estate_service, auth_provider=resolved_auth)
+    )
+    application.include_router(create_benchmarks_router(reader=resolved_benchmarks))
 
     return application
 

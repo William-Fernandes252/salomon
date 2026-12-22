@@ -17,6 +17,7 @@ test = false
 pyo3.workspace = true
 rust_decimal.workspace = true
 salomon-engine = { path = "../salomon-engine" }
+serde_json.workspace = true
 
 [lints]
 workspace = true

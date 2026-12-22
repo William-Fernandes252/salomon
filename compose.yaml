@@ -112,6 +112,47 @@ services:
     depends_on:
       - api
 
+  # --- Optional Streamable HTTP MCP server fleet (opt-in via: docker compose --profile mcp up --build) ---
+
+  cvm-bcb-mcp:
+    profiles: ["mcp"]
+    build:
+      context: .
+      dockerfile: mcp_servers/cvm-bcb-mcp/Dockerfile
+    restart: unless-stopped
+    environment:
+      SALOMON_STORAGE_BACKEND: postgres
+      SALOMON_VALKEY_URL: redis://valkey:6379/0
+      SALOMON_S3_ENDPOINT_URL: http://rustfs:9000
+    ports:
+      - "127.0.0.1:8011:8011"
+    depends_on:
+      valkey:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+
+  b3-quotes-mcp:
+    profiles: ["mcp"]
+    build:
+      context: .
+      dockerfile: mcp_servers/b3-quotes-mcp/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SALOMON_STORAGE_BACKEND: postgres
+      SALOMON_VALKEY_URL: redis://valkey:6379/0
+      SALOMON_S3_ENDPOINT_URL: http://rustfs:9000
+    ports:
+      - "127.0.0.1:8012:8012"
+    depends_on:
+      valkey:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+
   # --- Observability stack (opt-in via: docker compose --profile observability up -d) ---
 
   langfuse:

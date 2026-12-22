@@ -225,6 +225,21 @@ fn verify_fii_recurring_yield(
         .map_err(|error| map_engine_error(&error))
 }
 
+/// Runs direct Brazilian real estate underwriting with Matched Cash-Flow Parity via lossless
+/// string-serialized `rust_decimal` JSON.
+#[pyfunction]
+fn underwrite_br_real_estate_json(input_json: &str) -> PyResult<String> {
+    let rust_input: salomon_engine::RealEstateUnderwritingInput = serde_json::from_str(input_json)
+        .map_err(|error| {
+            PyValueError::new_err(format!("invalid underwriting input JSON: {error}"))
+        })?;
+    let result = salomon_engine::underwrite_br_real_estate(&rust_input)
+        .map_err(|error| map_engine_error(&error))?;
+    serde_json::to_string(&result).map_err(|error| {
+        PyValueError::new_err(format!("failed to serialize underwriting result: {error}"))
+    })
+}
+
 #[pymodule(name = "_core")]
 fn core_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyNetYieldResult>()?;
@@ -233,5 +248,6 @@ fn core_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(engine_version, m)?)?;
     m.add_function(wrap_pyfunction!(compute_net_yield_pct, m)?)?;
     m.add_function(wrap_pyfunction!(verify_fii_recurring_yield, m)?)?;
+    m.add_function(wrap_pyfunction!(underwrite_br_real_estate_json, m)?)?;
     Ok(())
 }

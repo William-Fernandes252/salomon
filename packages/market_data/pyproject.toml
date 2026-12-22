@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "salomon-market-data"
+version = "0.1.0"
+description = "Shared Brazilian market data adapters, atomic Parquet writer, and read-only DuckDB query layer"
+requires-python = ">=3.15"
+dependencies = [
+    "duckdb>=1.2,<2",
+    "httpx>=0.28,<1",
+    "openpyxl>=3.1,<4",
+    "redis>=5,<8",
+    "salomon-core",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/salomon_market_data"]

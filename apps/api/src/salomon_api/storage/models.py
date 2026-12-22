@@ -144,3 +144,33 @@ class AgentRunAuditRow(Base):
     estimated_cost_usd: Mapped[Decimal] = mapped_column(Numeric(12, 6), nullable=False)
     failure_taxonomy: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class RealEstateUnderwritingRow(Base):
+    __tablename__ = "real_estate_underwritings"
+
+    underwriting_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("workspaces.workspace_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    city: Mapped[str | None] = mapped_column(Text, nullable=True)
+    property_segment: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    purchase_price_brl: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
+    amortization_system: Mapped[str] = mapped_column(String(16), nullable=False)
+    holding_period_years: Mapped[int] = mapped_column(Integer, nullable=False)
+    property_real_net_irr_pct: Mapped[Decimal | None] = mapped_column(Numeric(12, 4), nullable=True)
+    tesouro_real_net_irr_pct: Mapped[Decimal | None] = mapped_column(Numeric(12, 4), nullable=True)
+    real_spread_vs_tesouro_pct: Mapped[Decimal | None] = mapped_column(
+        Numeric(12, 4), nullable=True
+    )
+    inputs_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    benchmark_provenance_payload: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, nullable=False
+    )
+    result_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    warnings_payload: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    calculation_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

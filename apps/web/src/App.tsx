@@ -1,13 +1,19 @@
+import { useState } from "react";
 import type { components } from "./api/schema";
 import { FiiAuditPage } from "./features/fii-audit/FiiAuditPage";
+import { RealEstateUnderwritingPage } from "./features/real-estate/RealEstateUnderwritingPage";
 
 type HealthResponse = components["schemas"]["HealthResponse"];
+type WorkbenchTab = "fii_audit" | "real_estate";
 
 interface AppProps {
   initialHealth?: HealthResponse;
+  initialTab?: WorkbenchTab;
 }
 
-export function App({ initialHealth }: AppProps) {
+export function App({ initialHealth, initialTab = "fii_audit" }: AppProps) {
+  const [activeTab, setActiveTab] = useState<WorkbenchTab>(initialTab);
+
   return (
     <main className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-6 py-8">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
@@ -41,7 +47,32 @@ export function App({ initialHealth }: AppProps) {
         </dl>
       </header>
 
-      <FiiAuditPage />
+      <nav aria-label="Workbench modules" className="flex gap-2 border-b border-slate-800 pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab("fii_audit")}
+          className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+            activeTab === "fii_audit"
+              ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/40"
+              : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
+          }`}
+        >
+          FII Monthly Audit
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("real_estate")}
+          className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+            activeTab === "real_estate"
+              ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/40"
+              : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
+          }`}
+        >
+          Real Estate Underwriting
+        </button>
+      </nav>
+
+      {activeTab === "fii_audit" ? <FiiAuditPage /> : <RealEstateUnderwritingPage />}
     </main>
   );
 }

@@ -66,6 +66,20 @@ _Avoid_: Recommendation, report, rating
 A standardized comparison placing an Asset's projected after-tax, inflation- and FX-adjusted net return beside alternative assets and liquid benchmarks (such as Tesouro IPCA+ or US Treasuries) over the same horizon.
 _Avoid_: Benchmark table, backtest
 
+### Real Estate Underwriting
+
+**Real Estate Underwriting**:
+A Workspace-scoped evaluation of a direct Brazilian real estate acquisition—modeling its purchase costs, financing, operating cash flows, and exit taxes—paired with an Opportunity-Cost Comparison against liquid benchmarks over the same holding horizon.
+_Avoid_: Deal, simulation, property calculator
+
+**Matched Cash-Flow Parity**:
+A capital-comparison discipline in which every liquid benchmark receives the exact same upfront equity outlay and monthly out-of-pocket cash injections required by a direct Brazilian real estate acquisition over the holding horizon.
+_Avoid_: Lump-sum comparison, standalone IRR comparison
+
+**Real Spread**:
+The excess inflation-adjusted, after-tax annualized return of an Asset over a maturity-matched sovereign inflation-linked benchmark (such as Tesouro IPCA+) over the same holding horizon.
+_Avoid_: Alpha, nominal spread, excess yield
+
 ### FII Auditing
 
 **FII Monthly Audit**:
